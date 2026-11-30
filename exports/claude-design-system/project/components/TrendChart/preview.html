@@ -96,7 +96,6 @@ try {
   if (dupes.length) throw new Error("A second React copy loaded. Add a prefix mapping to react@18.2.0 in the import map for:\n" + dupes.join("\n"));
   // From __docs__/design-components/assets/trend-charts/GrowthOverTimeChart.tsx, read at build time.
   const LINE = "#6C82FF";
-  const FILL = "#8DA2FF";
 
   function App() {
     const subtle = { color: "var(--wb-semanticColor-core-foreground-neutral-subtle)" };
@@ -107,7 +106,6 @@ try {
     const y = (v) => B - ((v - MIN) / (MAX - MIN)) * (B - T);
     const taken = data.map(([label, v], i) => ({ label, v, i })).filter((d) => d.v != null);
     const line = taken.map((d, n) => `${n ? "L" : "M"}${x(d.i)},${y(d.v)}`).join(" ");
-    const area = `${line} L${x(taken.at(-1).i)},${B} L${x(taken[0].i)},${B} Z`;
     const tick = { fill: "var(--wb-semanticColor-core-foreground-neutral-subtle)" };
     return html`
       <div className="stack" style=${{ maxWidth: 680 }}>
@@ -124,7 +122,6 @@ try {
             ${[600, 700, 800, 900].map((t) => html`<g key=${t}>
               <line x1=${L} x2=${R} y1=${y(t)} y2=${y(t)} style=${{ stroke: "var(--wb-semanticColor-core-border-neutral-subtle)" }} strokeDasharray="3 3" />
               <text x=${L - 10} y=${y(t) + 4} textAnchor="end" fontSize="12" style=${tick}>${t}</text></g>`)}
-            <path d=${area} fill=${FILL} fillOpacity="0.18" />
             <path d=${line} fill="none" stroke=${LINE} strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
             ${taken.map((d) => html`<g key=${d.label} tabIndex="0" role="img" aria-label=${`${d.label}: ${d.v}`}>
               <circle cx=${x(d.i)} cy=${y(d.v)} r="5" fill=${LINE} style=${{ stroke: "var(--wb-semanticColor-core-background-base-default)" }} strokeWidth="2" />

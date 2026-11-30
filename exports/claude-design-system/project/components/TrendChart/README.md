@@ -24,8 +24,9 @@ const { default: IconButton, ActivityIconButton } = await wb("icon-button");
 ## Get these right
 
 - The title states the change and since when: "Scores climbed 133 points since the last assessment".
-- A 2px line with a dot per point and a light area fill under a single line. Up to four lines, labeled at their ends, with no legend.
-- Show the whole time axis, with future periods labeled but empty. Leave a gap for a missing period; never draw it as zero.
+- A 2px line with a dot per point. Up to four lines, labeled at their ends, with no legend.
+- A light area fill only under a single line showing a count or total, like minutes practiced, on a value axis that starts at zero. Never under scores, averages, percentages or levels: the fill reads as an amount from the bottom of the chart.
+- No trend chart until at least two periods have data, even when more are coming. Then show the whole time axis, with future periods labeled but empty. Leave a gap for a missing period; never draw it as zero.
 - The value axis may start above zero, labeled with units. Don't squeeze it to make a small change look dramatic.
 - Line colors are role colors from Values, not WB tokens: WB has no data-visualization tokens yet, so they have no dark-theme value.
 - Each point is focusable and announces its period and value: "Middle of year: 768".
@@ -38,8 +39,7 @@ Use these exact values; the preview declares them the same way.
 
 | Constant | Value | Note |
 | --- | --- | --- |
-| `LINE` | `"#6C82FF"` | Line colors are primitives (Blue 40 line, Blue 50 fill for Progress and amounts) until data visualization semantic tokens exist in Wonder Blocks. See the Color TODO in the Data visualization foundation. |
-| `FILL` | `"#8DA2FF"` | Line colors are primitives (Blue 40 line, Blue 50 fill for Progress and amounts) until data visualization semantic tokens exist in Wonder Blocks. See the Color TODO in the Data visualization foundation. |
+| `LINE` | `"#6C82FF"` | Line color is a primitive (Blue 40 for Progress and amounts) until data visualization semantic tokens exist in Wonder Blocks. See the Color TODO in the Data visualization foundation. |
 
 ## Props
 

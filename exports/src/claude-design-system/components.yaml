@@ -634,13 +634,14 @@
     - Not for categories that aren't in time order (DistributionChart).
   rules:
     - "The title states the change and since when: \"Scores climbed 133 points since the last assessment\"."
-    - "A 2px line with a dot per point and a light area fill under a single line. Up to four lines, labeled at their ends, with no legend."
-    - "Show the whole time axis, with future periods labeled but empty. Leave a gap for a missing period; never draw it as zero."
+    - "A 2px line with a dot per point. Up to four lines, labeled at their ends, with no legend."
+    - "A light area fill only under a single line showing a count or total, like minutes practiced, on a value axis that starts at zero. Never under scores, averages, percentages or levels: the fill reads as an amount from the bottom of the chart."
+    - "No trend chart until at least two periods have data, even when more are coming. Then show the whole time axis, with future periods labeled but empty. Leave a gap for a missing period; never draw it as zero."
     - "The value axis may start above zero, labeled with units. Don't squeeze it to make a small change look dramatic."
     - "Line colors are role colors from Values, not WB tokens: WB has no data-visualization tokens yet, so they have no dark-theme value."
     - "Each point is focusable and announces its period and value: \"Middle of year: 768\"."
   docs: [design-components/trend-charts.mdx, design-components/chart-container.mdx, design-foundations/data-visualization.mdx]
-  values: {from: design-components/assets/trend-charts/GrowthOverTimeChart.tsx, names: [LINE, FILL]}
+  values: {from: design-components/assets/trend-charts/GrowthOverTimeChart.tsx, names: [LINE]}
   imports: ['const { Heading, BodyText, BodyMonospace } = await wb("typography");', 'const { default: IconButton, ActivityIconButton } = await wb("icon-button");']
   icons: {downloadIcon: download-simple-bold}
   state: |
@@ -652,7 +653,6 @@
     const y = (v) => B - ((v - MIN) / (MAX - MIN)) * (B - T);
     const taken = data.map(([label, v], i) => ({ label, v, i })).filter((d) => d.v != null);
     const line = taken.map((d, n) => `${n ? "L" : "M"}${x(d.i)},${y(d.v)}`).join(" ");
-    const area = `${line} L${x(taken.at(-1).i)},${B} L${x(taken[0].i)},${B} Z`;
     const tick = { fill: "var(--wb-semanticColor-core-foreground-neutral-subtle)" };
   render: |
     <div className="stack" style=${{ maxWidth: 680 }}>
@@ -669,7 +669,6 @@
           ${[600, 700, 800, 900].map((t) => html`<g key=${t}>
             <line x1=${L} x2=${R} y1=${y(t)} y2=${y(t)} style=${{ stroke: "var(--wb-semanticColor-core-border-neutral-subtle)" }} strokeDasharray="3 3" />
             <text x=${L - 10} y=${y(t) + 4} textAnchor="end" fontSize="12" style=${tick}>${t}</text></g>`)}
-          <path d=${area} fill=${FILL} fillOpacity="0.18" />
           <path d=${line} fill="none" stroke=${LINE} strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
           ${taken.map((d) => html`<g key=${d.label} tabIndex="0" role="img" aria-label=${`${d.label}: ${d.v}`}>
             <circle cx=${x(d.i)} cy=${y(d.v)} r="5" fill=${LINE} style=${{ stroke: "var(--wb-semanticColor-core-background-base-default)" }} strokeWidth="2" />
@@ -692,12 +691,15 @@
     - Not for change over time, a spread, individual items or progress toward a goal; use the chart or table for that.
   rules:
     - "Each card: a label (sentence case, 1 to 3 words), a value, and optional context. Units stay with the value: \"−7 pts\", not a \"Growth (pts)\" label."
-    - "A change goes in a StatusBadge with only the value and arrow (\"↓ 1\"); the words stay outside (\"subject at risk\"). The kind follows meaning, not direction: success when the change is good, warning when it's bad. More students needing help going up is a warning."
+    - "The value is always a number, never a word: show a level as the share that reached it (\"Students at Familiar\": \"60%\", \"120 of 200 students\")."
+    - "An arrow StatusBadge only for a direction the value doesn't show: a comparison ([↓] \"below school trend\"), or the change when the value is the current amount ([↑ 133 pts] \"since beginning of year\"). When the value is the change (\"+7 pts\"), write the comparison as plain text with no badge. The kind follows meaning, not direction: success when it's good, warning when it's bad."
+    - "A count of items at risk isn't a change: a warning StatusBadge with the default icon and the full phrase (\"2 classes at risk\"), never a down arrow."
     - "Cards in a row share one height and wrap to 2, then 1. No controls and no last-updated footer."
     - "A View link only when there's a detail view, at the bottom of the card after the context, its visible text naming the metric: \"View classes on target\". Never a bare \"View\" or \"View ›\", even with an `aria-label`: sighted readers need the words too. The card itself isn't a link."
-    - "No data yet: \"—\" as the value and \"No data yet\" as the context."
+    - "No data yet, but coming: \"—\" as the value and \"No data yet\" as the context. Hide a card whose metric doesn't apply to the reader."
   docs: [design-components/summary-cards.mdx, design-foundations/data-visualization.mdx]
-  imports: ['const { Heading, BodyText, BodyMonospace } = await wb("typography");', 'const { Badge, StatusBadge, NeutralBadge, DueBadge, GemBadge, StreakBadge } = await wb("badge");', 'const { default: Link } = await wb("link");']
+  imports: ['const { Heading, BodyText, BodyMonospace } = await wb("typography");', 'const { Badge, StatusBadge, NeutralBadge, DueBadge, GemBadge, StreakBadge } = await wb("badge");', 'const { PhosphorIcon } = await wb("icon");', 'const { default: Link } = await wb("link");']
+  icons: {warnIcon: warning-bold}
   state: |
     const subtle = { color: "var(--wb-semanticColor-core-foreground-neutral-subtle)" };
     const card = { flex: "1 1 180px", background: "var(--wb-semanticColor-core-background-base-default)", border: "var(--wb-border-width-thin) solid var(--wb-semanticColor-core-border-neutral-subtle)", borderRadius: "var(--wb-border-radius-radius_120)", padding: "var(--wb-sizing-size_160)", display: "flex", flexDirection: "column", gap: "var(--wb-sizing-size_080)" };
@@ -714,7 +716,7 @@
           <${BodyText} size="small" style=${subtle}>Subjects on target</${BodyText}>
           <${Heading} size="large" tag="p">2 of 3</${Heading}>
           <div className="row" style=${{ justifyContent: "space-between", gap: "var(--wb-sizing-size_080)" }}>
-            <div className="row" style=${{ gap: "var(--wb-sizing-size_080)" }}><${StatusBadge} kind="warning" label="↓ 1" /><${BodyText} size="small" style=${subtle}>subject at risk</${BodyText}></div>
+            <div className="row" style=${{ gap: "var(--wb-sizing-size_080)" }}><${StatusBadge} kind="warning" label="1 subject at risk" icon=${html`<${PhosphorIcon} icon=${warnIcon} />`} /></div>
             <${Link} href="#subjects">View subjects on target</${Link}>
           </div>
         </div>
