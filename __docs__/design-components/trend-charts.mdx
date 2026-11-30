@@ -6,10 +6,11 @@ import Demo from "../components/Demo";
 import Figure from "../components/Figure";
 import {GrowthOverTimeChartOnly} from "./assets/trend-charts/GrowthOverTimeChart";
 import containerImg from "./assets/trend-charts/container.png";
+import areaFillImg from "./assets/trend-charts/area-fill.png";
 
 <Meta title="Design Guidelines / Components / Data visualization / Trend charts" />
 
-<img src={headerImg} alt="Trend charts" />
+<img src={headerImg} alt="Trend charts: a Growth over time chart container titled Scores climbed 133 points since the last assessment. A line with no area fill rises from 635 to 768 on a value axis that runs from 600 to 900." />
 
 # Trend charts
 
@@ -30,8 +31,8 @@ Trend charts sit inside a large <a href="./?path=/docs/design-guidelines-compone
 | Don’t use when | Recommended alternative | Rationale |
 | --- | --- | --- |
 | The main metric can be said in words or one number, like "Scores rose 10 points since the last assessment" | A <a href="./?path=/docs/design-guidelines-components-data-visualization-summary-cards--docs#stat-card">stat card</a> | Plain text is faster to read than a chart to decode. Use a chart only when the shape of the data matters. |
-| There's only one period | A <a href="./?path=/docs/design-guidelines-components-data-visualization-summary-cards--docs#stat-card">stat card</a> | One point has no direction to show. |
-| There are two periods, and the chart won't gain more | A <a href="./?path=/docs/design-guidelines-components-data-visualization-summary-cards--docs#stat-card">stat card</a> with the change: "↑ 133 pts from beginning of year" | Two points make a straight line, and the change reads faster as a number. |
+| There's only one period so far, even when more are coming, like beginning of year before middle of year is in | A <a href="./?path=/docs/design-guidelines-components-data-visualization-summary-cards--docs#stat-card">stat card</a> | One point has no direction to show. |
+| There are two periods, and the chart won't gain more | A <a href="./?path=/docs/design-guidelines-components-data-visualization-summary-cards--docs#stat-card">stat card</a> with the score and the change: "768," with "[↑ 133 pts] since beginning of year" | Two points make a straight line, and the change reads faster as a number. |
 | Comparing categories that aren't in time order | <a href="./?path=/docs/design-guidelines-components-data-visualization-distribution-charts--docs">Distribution charts</a> | A line connects points in order, so it implies a sequence that isn't there. |
 
 ## Chart anatomy
@@ -50,8 +51,8 @@ These parts apply in any container.
 | Time axis | Periods in order. Space them by date, or evenly for named periods like assessment windows. Labeled with what the periods are: "Assessment window." |
 | Value axis | Scale, labeled with units: "Average score." It doesn't need to start at zero. |
 | Line | 2px. Choose colors by role. See <a href="./?path=/docs/design-guidelines-foundations-data-visualization--docs#color">Color</a>. |
-| Points | One per period. Label values when there are few points. |
-| Area fill | A light fill below a single line |
+| Points | One per period. Label the latest value and any point the title mentions. See [Lines](#lines). |
+| Area fill | Optional. Only for a single line showing a count or total, on a value axis that starts at zero. See [Lines](#lines). |
 
 ## Container
 
@@ -63,12 +64,12 @@ Trend charts use a large container, for reports. The title states how the value 
 | Title | Scores climbed 133 points since the last assessment |
 | Description | Average score, all students |
 | Controls | Date filter, view toggle, download |
-| Line | One line with a light area fill and a labeled point per assessment window |
-| Footer | Updated today, 9:15 AM |
+| Line | One line with a labeled point per assessment window |
+| Footer | Updated Oct 20, 2026, 9:15 AM |
 
 <Figure
     src={containerImg}
-    alt="A report page with gray placeholder summary cards at the top. Below them, a Growth over time section heading above a chart container. The container's title reads Scores climbed 133 points since the last assessment, with the description Average score, all students and a This year date filter, a chart and table view toggle, and a download button at the top right. A line with a light area fill rises from 635 at beginning of year to 768 at middle of year, with end of year labeled but empty. The value axis is labeled Average score and the time axis is labeled Assessment window. The footer reads Updated Oct 20, 2026, 9:15 AM."
+    alt="A report page with gray placeholder summary cards at the top. Below them, a Growth over time section heading above a chart container. The container's title reads Scores climbed 133 points since the last assessment, with the description Average score, all students and a This year date filter, a chart and table view toggle, and a download button at the top right. A line rises from 635 at beginning of year to 768 at middle of year, with end of year labeled but empty. The value axis is labeled Average score and the time axis is labeled Assessment window. The footer reads Updated Oct 20, 2026, 9:15 AM."
     caption="A trend chart in a large container, below the summary cards on a report page. The end-of-year window is labeled but empty."
 />
 
@@ -84,7 +85,8 @@ Trend charts use a large container, for reports. The title states how the value 
 ### Time and values
 
 <ul>
-    <li><Do /> When more periods are coming, like assessment windows, show the full time axis, with future windows labeled but empty: Beginning of year, Middle of year, End of year.</li>
+    <li><Dont /> Don't show a trend chart until at least two periods have data, even when more are coming.</li>
+    <li><Do /> Once two periods have data and more are coming, like assessment windows, show the full time axis, with future windows labeled but empty: Beginning of year, Middle of year, End of year.</li>
     <li><Do /> When points are real dates that aren't evenly apart, space them by date, so a long break looks long. Keep named periods, like assessment windows, evenly spaced.</li>
     <li><Do /> Leave a gap for a missing period. Don't draw it as zero. See <a href="./?path=/docs/design-guidelines-foundations-data-visualization--docs#missing-and-zero-values">Missing and zero values</a>.</li>
     <li><Do /> Start the value axis wherever the data needs, as long as it's labeled.</li>
@@ -96,12 +98,20 @@ Trend charts use a large container, for reports. The title states how the value 
 <ul>
     <li><Do /> Use the <a href="./?path=/docs/design-guidelines-foundations-data-visualization--docs#progress-and-amounts">Progress and amounts</a> role for one line, and <a href="./?path=/docs/design-guidelines-foundations-data-visualization--docs#categorical">Categorical</a> for up to four. For assessment data, use the <a href="./?path=/docs/design-guidelines-foundations-data-visualization--docs#assessment">Assessment</a> role instead. For mastery data, use the <a href="./?path=/docs/design-guidelines-foundations-data-visualization--docs#mastery">Mastery</a> role.</li>
     <li><Do /> When one line is the point, like a class against the school, highlight it with the <a href="./?path=/docs/design-guidelines-foundations-data-visualization--docs#emphasis">Emphasis</a> role, and draw the rest in Gray 30.</li>
-    <li><Do /> Give a single line a light area fill below it, like the header image. Leave the fill off when there's more than one line, so the areas don't overlap.</li>
+    <li><Do /> Add a light area fill below a line only when the area stands for a real amount: a count or total, like students active each week or minutes practiced, on a value axis that starts at zero.</li>
+    <li><Dont /> Don't fill below scores, averages, percentages, or levels, or any line whose value axis doesn't start at zero. The fill measures from the bottom of the chart, so it makes the first value look smaller than it is.</li>
+    <li><Dont /> Don't fill below more than one line. The areas overlap.</li>
     <li><Do /> Label lines directly at their ends instead of using a legend.</li>
     <li><Do /> Show a dot on each point when there are only a few. With many points, like weekly data across a year, show the line alone.</li>
     <li><Do /> Label only the latest value and any point the title mentions. Readers can see other values in a tooltip or the table view.</li>
     <li><Dont /> Don't show more than four lines. Fold the rest into "Other," or use a table.</li>
 </ul>
+
+<Figure
+    src={areaFillImg}
+    alt="A report page with gray placeholder summary cards at the top. Below them, a Practice over time section heading above a chart container titled Practice hit a semester high of 1,790 minutes, with the description Total minutes practiced, all students, and a This semester date filter, a chart and table view toggle, and a download button. A line with a light area fill rises from about 700 minutes in week 1 to 1,790 in week 8, with a small dip in week 3. The value axis is labeled Minutes practiced and starts at 0. Only the week 8 value is labeled. The footer reads Updated Oct 20, 2026, 9:15 AM."
+    caption="Minutes practiced is a total, and the value axis starts at zero, so the fill shows the real amount."
+/>
 
 > **TODO:** Define how to mark a target or comparison line, like a district average.
 

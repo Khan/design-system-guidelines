@@ -9,11 +9,10 @@ import chartLineBold from "@phosphor-icons/core/bold/chart-line-bold.svg";
 import tableBold from "@phosphor-icons/core/bold/table-bold.svg";
 import downloadSimpleBold from "@phosphor-icons/core/bold/download-simple-bold.svg";
 
-// Line colors are primitives (Blue 40 line, Blue 50 fill for Progress and amounts)
+// Line color is a primitive (Blue 40 for Progress and amounts)
 // until data visualization semantic tokens exist in Wonder Blocks. See the
 // Color TODO in the Data visualization foundation.
 const LINE = "#6C82FF";
-const FILL = "#8DA2FF";
 
 const TEXT = semanticColor.core.foreground.neutral.default;
 const TEXT_SUBTLE = semanticColor.core.foreground.neutral.subtle;
@@ -47,7 +46,6 @@ function Line(): React.ReactElement {
             d.score != null,
         );
     const path = taken.map((d, n) => `${n ? "L" : "M"}${x(d.i)},${y(d.score)}`);
-    const area = `${path.join(" ")} L${x(taken[taken.length - 1].i)},${BOTTOM} L${x(taken[0].i)},${BOTTOM} Z`;
     return (
         <svg
             viewBox={`0 0 ${WIDTH} 274`}
@@ -76,7 +74,6 @@ function Line(): React.ReactElement {
                     </text>
                 </g>
             ))}
-            <path d={area} fill={FILL} fillOpacity={0.18} />
             <path
                 d={path.join(" ")}
                 fill="none"
