@@ -5,7 +5,6 @@ import {Do, Dont} from "../components/DoDont";
 import Figure from "../components/Figure";
 import statCardsImg from "./assets/summary-cards/stat-cards.png";
 import statCardsClickableImg from "./assets/summary-cards/stat-cards-clickable.png";
-import badgePatternsImg from "./assets/summary-cards/badge-patterns.png";
 
 <Meta title="Design Guidelines / Components / Data visualization / Summary cards" />
 
@@ -41,31 +40,31 @@ Summary cards are the headline, so readers should see them almost immediately.
 <ul>
     <li><Do /> Place summary cards at the top of the page, below the page title and other top-of-page elements.</li>
     <li><Dont /> Don't place summary cards below detailed components, like chart containers or data tables.</li>
+    <li><Do /> Put 2 to 4 cards in a row, under a section heading that names the group, like "District overview."</li>
+    <li><Do /> Give cards in a row one height. On narrow screens, they wrap to 2 per row, then 1.</li>
 </ul>
 
 See <a href="./?path=/docs/design-guidelines-patterns-data-reports--docs#page-order">Page order</a> in Data reports.
 
-## Variants
+> **TODO:** Find a solution for a single headline number, since a row needs at least 2 stat cards.
 
-### Stat card
-
-Shows one metric. Stat cards sit in a row of 2 to 4, under a section heading that names the group, like "District overview."
+## Anatomy
 
 | Part | Required | Example |
 | --- | --- | --- |
 | Label | Yes | Students assessed |
 | Info tooltip | Optional. Beside the label, for more context. | How the metric is calculated |
-| Value | Yes. Always a number: a count, an "X of Y" count, a percentage, or a change. | 11,033; 2 of 3; 60%; −7 pts |
-| Context or change | Optional | 120 of 200 students; Since last assessment; ↓ below school trend; ⚠ 2 classes at risk |
+| Value | Yes. Always a number. See [Value](#value). | 11,033; 2 of 3; 60%; +7 pts |
+| Context or change | Optional. Plain text or a badge. See [Context and badges](#context-and-badges). | 120 of 200 students; Since last assessment; ↓ below school trend; ⚠ 1 subject at risk |
 | View link | When there's a detail view. Bottom right, on the same line as the context. | View › |
 
-- Use at least 2 and at most 4 stat cards in a row.
-- Write the label in sentence case, in 1 to 3 words. Keep units with the value: "−7 pts," not a label like "Growth (pts)."
-- Cards in a row share one height. On narrow screens, they wrap to 2 per row, then 1.
-- Stat cards have no controls and no last-updated footer.
-- Format the value with the <a href="./?path=/docs/design-guidelines-foundations-data-visualization--docs#number-formatting">Number formatting</a> rules: "11,033," "1.2K," "−7 pts."
-- The value is always a number, never a word. Show a level as the share that reached it: "60%" with the label "Students at Familiar" and the total below, "120 of 200 students." Not "Familiar" with the label "Mastery average." The one exception is "—" when there's no data yet. See [States](#states).
-- Give a rank its total. Show the rank as the value and the total right below it: "8th," then "of 24 classes." Never show "8th" alone.
+Stat cards have no controls and no last-updated footer.
+
+## Variants
+
+### Stat card
+
+Shows one metric: a label, a value, and optional context.
 
 <Figure
     src={statCardsImg}
@@ -73,35 +72,9 @@ Shows one metric. Stat cards sit in a row of 2 to 4, under a section heading tha
     caption="Stat cards sit at the top of the page, under a section heading. A warning badge flags a subject at risk. District growth needs no badge, since +7 pts already shows the direction."
 />
 
-#### Change and risk badges
+### Stat card with a detail view
 
-| Badge | Use when | Inside the badge | Example |
-| --- | --- | --- | --- |
-| <a href="./?path=/docs/design-guidelines-components-feedback-badges--docs#value-and-trend-badges">Value and trend</a> | The badge adds a direction the value doesn't show: a comparison, like above or below a trend, or the change, when the value is the current amount | The arrow, plus the change when the value is the current amount. The description stays outside as text. | [↓] below school trend; [↑ 133 pts] since beginning of year |
-| <a href="./?path=/docs/design-guidelines-components-feedback-badges--docs#warning-status">Warning</a> status | A count of items needs attention now, with no change over time | The default warning icon and the full phrase | [⚠ 2 classes at risk] |
-
-<Figure
-    src={badgePatternsImg}
-    alt="Three stat cards side by side, each with a caption below. District growth: +7 pts, with the plain text Since last assessment and no badge. Caption: Value is the change. No badge. The + already shows the direction. Growth over time: −2.1 pts, with a warning badge holding only a down arrow and the text below school trend. Caption: Value is the change, badge adds a comparison. Badge holds the arrow only. It says something new: below the school trend. Average score: 768, with a success badge reading up arrow 133 pts and the text since beginning of year. Caption: Value is the current amount. 768 doesn't show a change, so the badge holds the arrow and the change."
-    caption="Three ways to show change on a stat card. What the value is decides what the badge holds."
-/>
-
-- Use an arrow only for a direction: up or down over time, or above or below a comparison like a trend or target. A count of items at risk has no direction, so it gets the default warning icon, not a down arrow.
-- Don't repeat the value's direction with an arrow. When the value is the change, like "+7 pts," its sign already shows the direction, so write what it's compared with as plain text: "Since last assessment."
-- The badge follows the comparison, not the value's sign. Above a comparison gets a <a href="./?path=/docs/design-guidelines-components-feedback-badges--docs#success-status">Success</a> badge with an up arrow. Below gets a Warning badge with a down arrow.
-- Pick the comparison that answers the card's question. "Did we improve?" compares with the last assessment. "How do we compare?" compares with a trend or target. The same value can tell either story.
-
-| Value | Compared with | Badge |
-| --- | --- | --- |
-| +7 pts | The last assessment | None. "+7 pts" already shows it went up: "Since last assessment." |
-| +7 pts | A school trend of +10 pts | Warning, down arrow: [↓] below school trend |
-| −2.1 pts | A school trend of −4 pts | Success, up arrow: [↑] above school trend |
-| 768, the current score | Beginning of year | Success, up arrow and the change: [↑ 133 pts] since beginning of year |
-
-- Pair every arrow and icon with text. The icon and its color never carry the meaning alone.
-- Text that continues a phrase stays lowercase, whether it follows a badge ("below school trend") or finishes the value ("of 24 classes"). Text that stands on its own uses sentence case: "Since last assessment."
-
-#### Stat cards with a detail view
+A stat card with a View link to the metric's detail view.
 
 - Add a View link only when there's a detail view for that metric.
 - Place the View link at the bottom right, on the same line as the context or change.
@@ -114,7 +87,35 @@ Shows one metric. Stat cards sit in a row of 2 to 4, under a section heading tha
     caption="Each card links to its detail view with a View link at the bottom right. The down arrow badge adds a comparison −2.1 pts doesn't show on its own: below the school trend."
 />
 
-> **TODO:** Find a solution for a single headline number, since a row needs at least 2 stat cards.
+## Value
+
+- The value is always a number: a count, an "X of Y" count, a percentage, or a change. The one exception is "—" when there's no data yet. See [States](#states).
+- Show a level as the share that reached it: "60%" with the label "Students at Familiar" and the total below, "120 of 200 students." Not "Familiar" with the label "Mastery average."
+- Give a rank its total. Show the rank as the value and the total right below it: "8th," then "of 24 classes." Never show "8th" alone.
+- Format the value with the <a href="./?path=/docs/design-guidelines-foundations-data-visualization--docs#number-formatting">Number formatting</a> rules: "11,033," "1.2K," "−7 pts."
+
+## Context and badges
+
+The line below the value adds context. What the value is decides whether that line needs a badge, and what the badge holds.
+
+| Value | Compared with | Badge | Example |
+| --- | --- | --- | --- |
+| The change: "+7 pts" | The last assessment | None. The sign already shows the direction. | Since last assessment |
+| The change: "+7 pts" | A school trend of +10 pts | <a href="./?path=/docs/design-guidelines-components-feedback-badges--docs#value-and-trend-badges">Warning</a>, arrow only | [↓] below school trend |
+| The change: "−2.1 pts" | A school trend of −4 pts | <a href="./?path=/docs/design-guidelines-components-feedback-badges--docs#value-and-trend-badges">Success</a>, arrow only | [↑] above school trend |
+| The current amount: "768" | Beginning of year | <a href="./?path=/docs/design-guidelines-components-feedback-badges--docs#value-and-trend-badges">Success</a>, arrow and the change | [↑ 133 pts] since beginning of year |
+| A count: "2 of 3" | Nothing. A count at risk isn't a change. | <a href="./?path=/docs/design-guidelines-components-feedback-badges--docs#warning-status">Warning</a>, default warning icon and the full phrase | [⚠ 1 subject at risk] |
+
+- Use an arrow only for a direction: up or down over time, or above or below a comparison like a trend or target. Never repeat the direction the value's sign already shows.
+- The badge follows the comparison, not the value's sign. Above a comparison gets a Success badge. Below gets a Warning badge.
+- Pick the comparison that answers the card's question. "Did we improve?" compares with the last assessment. "How do we compare?" compares with a trend or target. The same value can tell either story.
+- Pair every arrow and icon with text. The icon and its color never carry the meaning alone.
+
+## Copy
+
+- Write the label in sentence case, in 1 to 3 words: "Students assessed."
+- Keep units with the value: "−7 pts," not a label like "Growth (pts)."
+- Text that continues a phrase stays lowercase, whether it follows a badge ("below school trend") or finishes the value ("of 24 classes"). Text that stands on its own uses sentence case: "Since last assessment."
 
 ## States
 
