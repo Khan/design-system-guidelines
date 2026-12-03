@@ -34,7 +34,7 @@
         "@khanacademy/wonder-blocks-link": "^10.4.1",
         "@khanacademy/wonder-blocks-tabs": "^1.0.14",
         "@khanacademy/wonder-blocks-theming": "^4.1.0",
-        "@khanacademy/wonder-blocks-tokens": "^18.0.0",
+        "@khanacademy/wonder-blocks-tokens": "^18.2.1",
         "@khanacademy/wonder-blocks-typography": "^5.0.5",
         "@phosphor-icons/core": "^2.0.2",
         "aphrodite": "^1.2.5",

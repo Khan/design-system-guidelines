@@ -11,7 +11,7 @@ import fs from "node:fs";
 import path from "node:path";
 import {describe, it} from "node:test";
 import {fileURLToPath} from "node:url";
-import {formatImportMap, formatVersions, kitchenSink, readImportMap, readVersions, skeleton, wrapForPreview, ARTIFACT_CSP} from "./artifact.ts";
+import {formatImportMap, formatVersions, kitchenSink, newestSettled, readImportMap, readVersions, skeleton, wrapForPreview, ARTIFACT_CSP} from "./artifact.ts";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const src = fs.readFileSync(path.join(ROOT, "exports/src/guides/claude-artifact.md"), "utf8");
@@ -93,5 +93,36 @@ describe("claude-artifact guide: page skeleton", () => {
     it("previews under the same CSP the artifact host uses", () => {
         assert.ok(wrapForPreview(page).includes(`content="${ARTIFACT_CSP}"`));
         assert.match(ARTIFACT_CSP, /img-src data: blob:; connect-src 'none'/);
+    });
+});
+
+describe("newestSettled: the release check only adopts versions artifacts may load", () => {
+    const doc = {
+        "dist-tags": {latest: "13.0.0"},
+        time: {created: "2020-01-01T00:00:00Z", modified: "2026-12-02T00:00:00Z", "12.4.0": "2026-10-01T00:00:00Z", "12.5.0": "2026-11-01T00:00:00Z", "12.6.0-beta.1": "2026-11-05T00:00:00Z", "13.0.0": "2026-12-02T00:00:00Z", "14.0.0-next.0": "2026-10-10T00:00:00Z"},
+    };
+
+    it("skips a version published less than two weeks ago", () => {
+        // Act
+        const v = newestSettled(doc, new Date("2026-12-03T00:00:00Z"));
+
+        // Assert
+        assert.equal(v, "12.5.0");
+    });
+
+    it("takes the new version once it is two weeks old", () => {
+        // Act
+        const v = newestSettled(doc, new Date("2026-12-17T00:00:00Z"));
+
+        // Assert
+        assert.equal(v, "13.0.0");
+    });
+
+    it("never takes a prerelease or anything above the latest tag", () => {
+        // Act
+        const v = newestSettled(doc, new Date("2027-06-01T00:00:00Z"));
+
+        // Assert
+        assert.equal(v, "13.0.0");
     });
 });

@@ -124,10 +124,39 @@ function diffMaps(a: ImportMap, b: ImportMap): string[] {
     return out;
 }
 
+/**
+ * Artifacts may only load CDN versions at least this old (the artifact rules and
+ * the Design System type's preview contract), so the release check and `update`
+ * never adopt anything newer.
+ */
+export const MIN_AGE_DAYS = 14;
+
+type Packument = {"dist-tags": {latest: string}; time: Record<string, string>};
+
+function cmpSemver(a: string, b: string): number {
+    const pa = a.split(".").map(Number);
+    const pb = b.split(".").map(Number);
+    for (let i = 0; i < 3; i++) if (pa[i] !== pb[i]) return pa[i] - pb[i];
+    return 0;
+}
+
+/** The newest stable version, no newer than `latest`, published at least MIN_AGE_DAYS before `now`. */
+export function newestSettled(doc: Packument, now: Date): string | undefined {
+    const cutoff = now.getTime() - MIN_AGE_DAYS * 24 * 60 * 60 * 1000;
+    const latestTag = doc["dist-tags"].latest;
+    return Object.entries(doc.time)
+        .filter(([ver, at]) => /^\d+\.\d+\.\d+$/.test(ver) && Date.parse(at) <= cutoff && cmpSemver(ver, latestTag) <= 0)
+        .map(([ver]) => ver)
+        .sort(cmpSemver)
+        .pop();
+}
+
 async function latest(pkg: string): Promise<string> {
-    const res = await fetch(`https://registry.npmjs.org/@khanacademy/wonder-blocks-${pkg}/latest`);
+    const res = await fetch(`https://registry.npmjs.org/@khanacademy/wonder-blocks-${pkg}`);
     if (!res.ok) throw new Error(`npm registry: ${res.status} for wonder-blocks-${pkg}`);
-    return ((await res.json()) as {version: string}).version;
+    const settled = newestSettled((await res.json()) as Packument, new Date());
+    if (!settled) throw new Error(`wonder-blocks-${pkg}: no stable version is ${MIN_AGE_DAYS} days old yet`);
+    return settled;
 }
 
 async function check(): Promise<number> {

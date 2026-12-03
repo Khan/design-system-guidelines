@@ -6,7 +6,7 @@ it, then the one section for what you're making (see
 
 Token values come from the Wonder Blocks
 [tokens source](https://github.com/Khan/wonder-blocks/tree/main/packages/wonder-blocks-tokens/src/theme)
-(currently `@khanacademy/wonder-blocks-tokens@18.0.0`), which
+(currently `@khanacademy/wonder-blocks-tokens@18.2.1`), which
 wins if anything here disagrees.
 
 **Build with the real components.** For a prototype, a page, or a Claude
