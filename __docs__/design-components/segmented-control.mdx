@@ -4,7 +4,6 @@ import Figure from "../components/Figure";
 import {Do, Dont} from "../components/DoDont";
 import activationReportImg from "./assets/segmented-control/activation-report.png";
 import iconOnlyChartContainerImg from "./assets/segmented-control/icon-only-chart-container.png";
-import chunkyImg from "./assets/segmented-control/chunky.png";
 import headerImg from "./assets/segmented-control/header.png";
 
 <Meta title="Design Guidelines / Components / Inputs / Segmented control" />
@@ -45,8 +44,6 @@ The choice to use a segmented control is determined by the need to change how th
 
 ## Variants
 
-A segmented control has two choices: what goes in each segment, and which style it uses.
-
 ### Content
 
 | Option | Use when |
@@ -56,17 +53,6 @@ A segmented control has two choices: what goes in each segment, and which style 
 
 - <Dont /> Don't mix icon-only and text segments in one control.
 <Figure src={iconOnlyChartContainerImg} alt="Close-up of the top right corner of a chart container with a line chart. The header has a This year dropdown, an icon-only segmented control with Chart selected and Table, and a download button. A dotted outline highlights the segmented control." caption="An icon-only segmented control in a chart container switches between the chart and a table of the same data." />
-
-### Style
-
-| Option | Use when |
-| --- | --- |
-| Default | Teacher, admin, and other non-learner surfaces. |
-| Chunky | The learner product. It matches the larger, chunkier style of other learner components. |
-
-- <Dont /> Don't use the chunky style outside the learner product.
-
-<Figure src={chunkyImg} alt="A Weekly mission screen in the learner product, showing 3 of 15 assignments as a path on an illustrated map. In the header, a chunky icon-only segmented control has two segments, Path and List, with Path selected. A dotted outline highlights the segmented control." caption="A chunky icon-only segmented control in the learner product switches the same assignments between a path view and a list view." />
 
 ## Number of segments
 
