@@ -143,8 +143,8 @@ Empty and error states follow <a href="./?path=/docs/design-guidelines-patterns-
 
 ## Accessibility
 
-- Mark header cells as column headers, so screen readers read the column name with each value.
-- Category counts work like a radio group, not tabs: one tab stop, and the arrow keys move focus and select in one step.
+- Mark header cells as `<th>` elements with the appropriate `scope` attribute set to `col` or `row`, so screen readers announce the column name with each cell value.
+- Category counts are tabs, since each one shows a different view of the same table. Mark them up as a `tablist` of `tab` elements, with the table in a `tabpanel` labeled by the selected tab. They behave like a radio group: one tab stop, and the arrow keys move focus and select in one step.
 - Announce the new results after each change, such as "Showing 8 students," debounced so arrowing across options only reads the last result.
 - Label each checkbox and "…" menu with its row: "Select Unit 3," "Actions for Unit 3."
 - Read flags and badges as text, not color.

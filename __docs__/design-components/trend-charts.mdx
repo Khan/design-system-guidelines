@@ -85,11 +85,11 @@ Trend charts use a large container, for reports. The title states how the value 
 ### Time and values
 
 <ul>
-    <li><Dont /> Don't show a trend chart until at least two periods have data, even when more are coming.</li>
     <li><Do /> Once two periods have data and more are coming, like assessment windows, show the full time axis, with future windows labeled but empty: Beginning of year, Middle of year, End of year.</li>
     <li><Do /> When points are real dates that aren't evenly apart, space them by date, so a long break looks long. Keep named periods, like assessment windows, evenly spaced.</li>
     <li><Do /> Leave a gap for a missing period. Don't draw it as zero. See <a href="./?path=/docs/design-guidelines-foundations-data-visualization--docs#missing-and-zero-values">Missing and zero values</a>.</li>
     <li><Do /> Start the value axis wherever the data needs, as long as it's labeled.</li>
+    <li><Dont /> Don't show a trend chart until at least two periods have data, even when more are coming.</li>
     <li><Dont /> Don't squeeze the value axis so a small change looks dramatic.</li>
 </ul>
 
@@ -99,11 +99,11 @@ Trend charts use a large container, for reports. The title states how the value 
     <li><Do /> Use the <a href="./?path=/docs/design-guidelines-foundations-data-visualization--docs#progress-and-amounts">Progress and amounts</a> role for one line, and <a href="./?path=/docs/design-guidelines-foundations-data-visualization--docs#categorical">Categorical</a> for up to four. For assessment data, use the <a href="./?path=/docs/design-guidelines-foundations-data-visualization--docs#assessment">Assessment</a> role instead. For mastery data, use the <a href="./?path=/docs/design-guidelines-foundations-data-visualization--docs#mastery">Mastery</a> role.</li>
     <li><Do /> When one line is the point, like a class against the school, highlight it with the <a href="./?path=/docs/design-guidelines-foundations-data-visualization--docs#emphasis">Emphasis</a> role, and draw the rest in Gray 30.</li>
     <li><Do /> Add a light area fill below a line only when the area stands for a real amount: a count or total, like students active each week or minutes practiced, on a value axis that starts at zero.</li>
-    <li><Dont /> Don't fill below scores, averages, percentages, or levels, or any line whose value axis doesn't start at zero. The fill measures from the bottom of the chart, so it makes the first value look smaller than it is.</li>
-    <li><Dont /> Don't fill below more than one line. The areas overlap.</li>
     <li><Do /> Label lines directly at their ends instead of using a legend.</li>
     <li><Do /> Show a dot on each point when there are only a few. With many points, like weekly data across a year, show the line alone.</li>
     <li><Do /> Label only the latest value and any point the title mentions. Readers can see other values in a tooltip or the table view.</li>
+    <li><Dont /> Don't fill below scores, averages, percentages, or levels, or any line whose value axis doesn't start at zero. The fill measures from the bottom of the chart, so it makes the first value look smaller than it is.</li>
+    <li><Dont /> Don't fill below more than one line. The areas overlap.</li>
     <li><Dont /> Don't show more than four lines. Fold the rest into "Other," or use a table.</li>
 </ul>
 
