@@ -115,7 +115,7 @@ The YAML front matter follows the
 [DESIGN.md spec](https://github.com/google-labs-code/design.md). The prose
 explains intent. Token values come from the Wonder Blocks
 [tokens source](https://github.com/Khan/wonder-blocks/tree/main/packages/wonder-blocks-tokens/src/theme)
-(currently `@khanacademy/wonder-blocks-tokens@18.0.0`), which
+(currently `@khanacademy/wonder-blocks-tokens@18.2.1`), which
 wins if anything here disagrees. The guidance is hosted in
 [Khan/design-system-guidelines](https://github.com/Khan/design-system-guidelines).
 The canonical copy of this file is

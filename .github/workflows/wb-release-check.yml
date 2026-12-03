@@ -114,7 +114,7 @@ jobs:
                   echo "failed=$failed" >> "$GITHUB_OUTPUT"
                   git config user.name "github-actions[bot]"
                   git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-                  git add -A -- . ':!outdated.md' ':!results.md' ':!step.log'
+                  git add -A -- . ':!outdated.md' ':!results.md' # step.log is already ignored by *.log; naming it here makes git add fail
                   if git diff --cached --quiet; then
                     # Nothing changed (usually artifact:update refused to write): no PR to open.
                     echo "nochange=true" >> "$GITHUB_OUTPUT"

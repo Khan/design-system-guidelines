@@ -26,7 +26,7 @@ See [DESIGN.md & Claude Design Systems](../README.md#designmd--claude-design-sys
 
 ### After a Wonder Blocks release
 
-The weekly [Wonder Blocks release check](../.github/workflows/wb-release-check.yml) does the mechanical part when anything is behind npm. On the branch `wb-release/bump` it runs `artifact:update`, the matching tokens `pnpm add`, `exports`, `test`, `lint:design-md` and `artifact:check`, then opens one PR, "Wonder Blocks release: bump the exports". It lists each step's result, and it's a draft if a step failed. What's left for you:
+The weekly [Wonder Blocks release check](../.github/workflows/wb-release-check.yml) does the mechanical part when anything is behind npm. It only takes versions published at least two weeks ago, because artifacts may only load CDN versions that old, so a release shows up in the check about two weeks after it ships. On the branch `wb-release/bump` it runs `artifact:update`, the matching tokens `pnpm add`, `exports`, `test`, `lint:design-md` and `artifact:check`, then opens one PR, "Wonder Blocks release: bump the exports". It lists each step's result, and it's a draft if a step failed. What's left for you:
 
 1. Check out `wb-release/bump`. If a step failed, fix it there (see the list below). The workflow never overwrites a branch that has anyone else's commits; it comments on the PR instead.
 2. Run both previews (the last two commands below) and check both themes.
