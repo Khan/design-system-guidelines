@@ -97,8 +97,9 @@ try {
 
   function App() {
     const [page, setPage] = React.useState("progress");
+    const animated = !matchMedia("(prefers-reduced-motion: reduce)").matches;
     return html`
-      <${NavigationTabs} aria-label="Class pages">
+      <${NavigationTabs} aria-label="Class pages" animated=${animated}>
         <${NavigationTabItem} current=${page === "progress"}><${Link} href="#progress" onClick=${() => setPage("progress")}>Progress</${Link}></${NavigationTabItem}>
         <${NavigationTabItem} current=${page === "roster"}><${Link} href="#roster" onClick=${() => setPage("roster")}>Roster</${Link}></${NavigationTabItem}>
         <${NavigationTabItem} current=${page === "settings"}><${Link} href="#settings" onClick=${() => setPage("settings")}>Settings</${Link}></${NavigationTabItem}>

@@ -18,6 +18,7 @@ const { Accordion, AccordionSection } = await wb("accordion");
 ## Get these right
 
 - `children` must be an array: two or more `AccordionSection`s, or a single one wrapped in `[…]`.
+- Set `animated` so sections slide open, unless the reader prefers reduced motion: `animated=${!matchMedia("(prefers-reduced-motion: reduce)").matches}`.
 
 ## Props
 
