@@ -75,6 +75,7 @@ All three share:
 - **Type:** {{tb:font.family.sans | first}}, left-aligned, sentence case, no letter-spacing. Sizes are in px on the 1920×1080 canvas.
 - **Footer:** one line at x 96, centered on y 960: audience · Khan Academy · event, month year (for example "Internal · Khan Academy · Company update, September 2026"). 21px, weight {{tb:font.weight.medium}}, `#D9D9D9`.
 - **No cards, shadows, confetti shapes or other decoration.**
+- **Length limits:** below, per slide. They're measured at these sizes. If the text doesn't fit, shorten it; never shrink the type or widen the box.
 
 | Text | Size / line height | Weight | Color |
 | --- | --- | --- | --- |
@@ -104,7 +105,7 @@ Get the SVG from the Brand group's upload, as the
 │  ⬢                            │              │
 │                               │  background  │
 │                               │  PNG         │
-│  Title (101px, 1–3 lines)     │  817×1080    │
+│  Title (101px, ≤3 lines)      │  817×1080    │
 │  Subtitle (59px, 1 line)      │              │
 │                               │              │
 │  Footer (21px)                │              │
@@ -117,8 +118,8 @@ Get the SVG from the Brand group's upload, as the
   In this system it's an upload: read `assetGroups.Slides.files["title-slide-background.png"].blob` from `project/design-system.json` and read that id as an asset. In an artifact, use it as a `data:image/png;base64,…` URI.
 {{/target}}
 - **Logo:** white, top left, as above.
-- **Title:** x 96, 975px wide. Its last line sits on y 688; extra lines grow upward.
-- **Subtitle:** x 96, 975px wide, one line ending at y 813 (32px below the title box).
+- **Title:** x 96, 975px wide. Its last line sits on y 688; extra lines grow upward. At most 3 lines, about 50 characters (a line holds about 17). Avoid a single short word alone on the last line.
+- **Subtitle:** x 96, 975px wide, one line ending at y 813 (32px below the title box). At most about 30 characters. It must never wrap: a second line grows upward into the title.
 - **Footer:** as above. No page number.
 
 ### 2. Section slide
@@ -136,7 +137,7 @@ Get the SVG from the Brand group's upload, as the
 
 - **Background:** `{{tb:semanticColor.core.background.instructive.default}}` (`core-background-instructive-default`), full bleed. No art, no logo.
 - **Part label:** "PART ONE", "PART TWO" (the number spelled out), top at y 138, x 96.
-- **Title:** x 96, up to 1486px wide, vertically centered on y 448. One line is best.
+- **Title:** x 96, up to 1486px wide, vertically centered on y 448. One line is best (about 27 characters); at most 3 lines, about 80 characters.
 - **Footer:** as above, plus the page number right-aligned to x 1824 on the same line.
 
 ### 3. End slide
@@ -155,7 +156,7 @@ Get the SVG from the Brand group's upload, as the
 
 - **Background:** `#191918`, full bleed. No art.
 - **Logo:** white, top left, as above.
-- **Title:** "Thank you!" or a short closing line, x 96, 975px wide, last line on y 688, like the title slide.
+- **Title:** "Thank you!" or a short closing line, x 96, 975px wide, last line on y 688, like the title slide. At most 3 lines, about 50 characters. Put contact details or links in the footer, not the title.
 - No subtitle and no page number. **Footer:** as above.
 
 ## Layouts
