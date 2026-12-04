@@ -155,7 +155,8 @@ export function buildClaude(options: ClaudeOptions): Map<string, string | Buffer
             `project/assets/${group.name}/README.md`,
             `# ${group.name}\n\n${group.readme.trim()}\n\n` +
                 "These are uploads: to get one, read `project/design-system.json`, take " +
-                `\`assetGroups.${group.name}.files["<name>"].blob\`, and \`read\` that id as the path. ` +
+                `\`assetGroups.${group.name}.files["<name>"].blob\`, and read that id as an asset, one id per call ` +
+                "(`read_asset` with the id; a file read by path fails). " +
                 "In an artifact, inline the SVG or use a `data:` URI.\n",
         );
     }

@@ -317,7 +317,7 @@ fills, the primitive 60–90 steps, which aren't published as CSS variables:
 blue `#DFEAFF`, cyan `#CCE9FE`, green `#D5F3D5`, magenta `#FAD4EC`, orange
 `#FEDFD8`, yellow `#FEEAB8`.
 
-**Learning states** (`learning-<background|foreground>-progress-<state>-…`).
+**Learning states** (CSS variables `--wb-semanticColor-learning-<background|foreground>-progress-<state>-…`; the tables shorten them to `learning-…`).
 These colors are for learner-facing progress, such as progress nodes and
 bars. They aren't for text, or for charts in data reports. A learner's own
 progress bar (a unit or lesson) uses these fills, not the data-report
@@ -411,7 +411,7 @@ into it. The offsets (6 / 8 / 0px) aren't tokens; they come from
 | --- | --- | --- |
 | `{{name:border.radius.radius_040}}` | {{tb:border.radius.radius_040}} | Small chips, inline tags |
 | `{{name:border.radius.radius_080}}` | {{tb:border.radius.radius_080}} | Buttons, inputs, banners, badges, cards |
-| `{{name:border.radius.radius_120}}` | {{tb:border.radius.radius_120}} | Large cards, tiles, modals, pressed buttons |
+| `{{name:border.radius.radius_120}}` | {{tb:border.radius.radius_120}} | Large cards (summary cards, chart containers, report tables), tiles, modals, pressed buttons |
 | `{{name:border.radius.radius_240}}` | {{tb:border.radius.radius_240}} | Large panels, hero cards, slide frames |
 | `{{name:border.radius.radius_full}}` | {{tb:border.radius.radius_full}} | Avoid: a percentage turns anything wider than it is tall into an oval. Round pills, bars and circles with half their height in px |
 
@@ -453,7 +453,7 @@ never draw one.
 - **Activities and progress** (video, article, quiz, unit test; attempted, familiar, proficient, mastery) are circled icons: the glyph sits in a circle with a solid bottom edge, and the circle's color is the learning state. A content type the learner hasn't started is a gray circled icon from `icons/activities/`. Once they've started it, show a mastery-level circled icon from `icons/progress/` instead. Use the circled icon whole; don't take the glyph out or redraw the circle.
 - **Motivation** icons (gem, streak) are standalone multicolor glyphs, without a circle.
 {{#target claude}}
-- In this design system the files are uploads: get each one by its upload id, as the [asset catalog](assets/index.md) explains, one file per `read`. A `read` by path, or of several ids in one call, fails. Inline its SVG markup. Circled icons are 50px wide (55px tall with the edge), and gem and streak are 56px. Scale evenly.
+- In this design system the files are uploads: get each one by its upload id, one id per call, as the [asset catalog](assets/index.md) explains (`read_asset` with the id; a file read by path fails). Inline its SVG markup. Circled icons are 50px wide (55px tall with the edge), and gem and streak are 56px. Scale evenly.
 {{/target}}
 {{#target design-md}}
 - Fetch the file and inline its SVG markup, or copy it into your project. Circled icons are 50px wide (55px tall with the edge), and gem and streak are 56px. Scale evenly.
@@ -482,7 +482,7 @@ Use these files. Never draw, trace, or approximate a brand mark, even as a
 | Khanmigo | [assets/brand/khanmigo.svg](assets/brand/khanmigo.svg) | Indigo hexagon with face, 65×71. The same file works in both themes |
 
 {{#target claude}}
-- In this design system the files are uploads: get each one by its upload id, as the [asset catalog](assets/index.md) explains, one file per `read`. Inline its SVG markup.
+- In this design system the files are uploads: get each one by its upload id, one id per call, as the [asset catalog](assets/index.md) explains (`read_asset` with the id). Inline its SVG markup.
 {{/target}}
 {{#target design-md}}
 - Fetch the file and inline its SVG markup, or copy it into your project. These links are relative, so resolve them against wherever you read this file.

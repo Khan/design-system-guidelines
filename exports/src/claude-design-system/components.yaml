@@ -894,6 +894,9 @@
     - "Left-align text columns; right-align numeric columns and their headers. Show `—` for missing values."
     - "In-cell progress: the ProgressBar's SINGLE color with the value as text beside it (\"16/20\")."
     - "Flags are StatusBadges with an icon and words: `critical` (warning-octagon) when something already went wrong, `warning` (warning) when someone may need help. Up to two per cell, most severe first; never a bare \"3×\"."
+    - "Status and flags say different things: status is where the row stands (a StatusBadge or NeutralBadge), flags are what needs attention. Never repeat the status as a flag (\"Not started\" in both); flag what it causes instead (\"3 overdue\")."
+    - "A due date is a `DueBadge`, `kind=\"overdue\"` once it's past; a draft is a `NeutralBadge`."
+    - "Text only screen readers need, such as the empty Actions header, goes in `<span className=\"sr-only\">` (the guide's skeleton defines the class)."
     - "Row actions in an ActionMenu at the end of the row, opened by a tertiary \"dots-three\" IconButton labeled with the row: \"Actions for Amelia Abalos\". Up to 50 rows, then paginate."
   docs: [design-components/data-tables.mdx, design-components/badges.mdx]
   values: {from: design-components/assets/progress-charts/ProgressExamples.tsx, names: [SINGLE]}
