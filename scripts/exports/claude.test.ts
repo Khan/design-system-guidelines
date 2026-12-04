@@ -186,7 +186,7 @@ describe("claude export: tokens and assets", () => {
     it("lists every asset as an upload in its group, in file order", () => {
         const assets = [...files.keys()].filter((k) => k.startsWith("project/assets/") && !k.endsWith(".md"));
         assert.deepEqual(manifest.uploads.map((u) => u.path).sort(), assets.sort());
-        assert.deepEqual(manifest.groups, ["Brand", "Icons", "Shapes"]);
+        assert.deepEqual(manifest.groups, ["Brand", "Icons", "Characters", "Shapes"]);
         for (const g of manifest.groups) {
             assert.ok(files.has(`project/assets/${g}/README.md`), `${g} has no README`);
             assert.deepEqual(manifest.assetGroups[g].order, manifest.uploads.filter((u) => u.group === g).map((u) => u.name));

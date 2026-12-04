@@ -6,6 +6,7 @@
   "groups": [
     "Brand",
     "Icons",
+    "Characters",
     "Shapes"
   ],
   "assetGroups": {
@@ -45,6 +46,17 @@
         "progress/icon-mastery.svg",
         "progress/icon-proficient.svg",
         "progress/icon-retry.svg"
+      ]
+    },
+    "Characters": {
+      "name": "Characters",
+      "tile": "m",
+      "order": [
+        "khanductor.svg",
+        "racer-bun.svg",
+        "racer-circle.svg",
+        "racer-clover.svg",
+        "racer-square.svg"
       ]
     },
     "Shapes": {
@@ -93,6 +105,46 @@
       "path": "project/assets/Brand/khanmigo.svg",
       "type": "image/svg+xml",
       "size": 1323
+    },
+    {
+      "group": "Characters",
+      "name": "khanductor.svg",
+      "key": "khanductor.svg",
+      "path": "project/assets/Characters/khanductor.svg",
+      "type": "image/svg+xml",
+      "size": 2216
+    },
+    {
+      "group": "Characters",
+      "name": "racer-bun.svg",
+      "key": "racer-bun.svg",
+      "path": "project/assets/Characters/racer-bun.svg",
+      "type": "image/svg+xml",
+      "size": 1906
+    },
+    {
+      "group": "Characters",
+      "name": "racer-circle.svg",
+      "key": "racer-circle.svg",
+      "path": "project/assets/Characters/racer-circle.svg",
+      "type": "image/svg+xml",
+      "size": 1761
+    },
+    {
+      "group": "Characters",
+      "name": "racer-clover.svg",
+      "key": "racer-clover.svg",
+      "path": "project/assets/Characters/racer-clover.svg",
+      "type": "image/svg+xml",
+      "size": 2402
+    },
+    {
+      "group": "Characters",
+      "name": "racer-square.svg",
+      "key": "racer-square.svg",
+      "path": "project/assets/Characters/racer-square.svg",
+      "type": "image/svg+xml",
+      "size": 1672
     },
     {
       "group": "Icons",
@@ -429,6 +481,7 @@
       "date-picker": "1.2.7",
       "birthday-picker": "4.2.10",
       "labeled-field": "4.3.9",
+      "filters": "0.1.2",
       "theming": "4.1.0"
     }
   }

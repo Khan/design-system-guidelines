@@ -29,6 +29,7 @@ const { default: Link } = await wb("link");
 - The value is always a number, never a word: show a level as the share that reached it ("Students at Familiar": "60%", "120 of 200 students").
 - An arrow StatusBadge only for a direction the value doesn't show: a comparison ([↓] "below school trend"), or the change when the value is the current amount ([↑ 133 pts] "since beginning of year"). When the value is the change ("+7 pts"), write the comparison as plain text with no badge. The kind follows meaning, not direction: success when it's good, warning when it's bad.
 - A count of items at risk isn't a change: a warning StatusBadge with the default icon and the full phrase ("2 classes at risk"), never a down arrow.
+- Spacing: generous padding (`--wb-sizing-size_240`) and a tight 4px `gap` between label, value and context. Set the value with `Heading tag="div"`, not `tag="p"`: a `p` keeps the browser's paragraph margin and pushes the lines apart.
 - Cards in a row share one height and wrap to 2, then 1. No controls and no last-updated footer.
 - A View link only when there's a detail view, at the bottom of the card after the context, its visible text naming the metric: "View classes on target". Never a bare "View" or "View ›", even with an `aria-label`: sighted readers need the words too. The card itself isn't a link.
 - No data yet, but coming: "—" as the value and "No data yet" as the context. Hide a card whose metric doesn't apply to the reader.

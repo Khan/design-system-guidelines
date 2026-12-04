@@ -69,7 +69,7 @@ An artifact page is an HTML fragment: no `<!doctype>`, `<html>`, `<head>` or `<b
 <script type="module">
 // ---------- WB boot: copy verbatim ----------
 const NPM = "https://cdn.jsdelivr.net/npm/";
-const V = { tokens: "18.2.1", core: "12.5.0", button: "11.7.15", "icon-button": "12.0.4", icon: "6.0.5", typography: "5.0.8", card: "1.5.5", pill: "3.1.83", badge: "1.1.29", banner: "5.2.4", form: "7.7.9", switch: "3.4.17", dropdown: "11.0.4", modal: "8.10.7", popover: "7.1.6", tooltip: "4.2.18", toolbar: "5.1.67", tabs: "1.0.14", accordion: "3.2.4", breadcrumbs: "3.3.8", link: "10.5.5", "progress-spinner": "3.2.2", cell: "6.4.2", "search-field": "5.2.9", "date-picker": "1.2.7", "birthday-picker": "4.2.10", "labeled-field": "4.3.9", theming: "4.1.0" };
+const V = { tokens: "18.2.1", core: "12.5.0", button: "11.7.15", "icon-button": "12.0.4", icon: "6.0.5", typography: "5.0.8", card: "1.5.5", pill: "3.1.83", badge: "1.1.29", banner: "5.2.4", form: "7.7.9", switch: "3.4.17", dropdown: "11.0.4", modal: "8.10.7", popover: "7.1.6", tooltip: "4.2.18", toolbar: "5.1.67", tabs: "1.0.14", accordion: "3.2.4", breadcrumbs: "3.3.8", link: "10.5.5", "progress-spinner": "3.2.2", cell: "6.4.2", "search-field": "5.2.9", "date-picker": "1.2.7", "birthday-picker": "4.2.10", "labeled-field": "4.3.9", filters: "0.1.2", theming: "4.1.0" };
 // wb("button") loads a package; destructuring a name it doesn't export throws a readable error instead of rendering nothing
 const wb = (name) => import(`${NPM}@khanacademy/wonder-blocks-${name}@${V[name]}/+esm`).then((m) => new Proxy(m, { get(t, k) {
   if (typeof k === "string" && k !== "then" && !(k in t)) throw new Error(`wonder-blocks-${name} has no export "${k}". It exports: ${Object.keys(t).join(", ")}`);
@@ -153,6 +153,7 @@ const { default: Link } = await wb("link");
 const { CircularSpinner } = await wb("progress-spinner");
 const { CompactCell, DetailCell } = await wb("cell");
 const { default: SearchField } = await wb("search-field");
+const { ExclusiveCategoryFilter } = await wb("filters");
 const { DatePicker } = await wb("date-picker");
 const { default: BirthdayPicker } = await wb("birthday-picker");
 const { LabeledField } = await wb("labeled-field");
@@ -202,8 +203,10 @@ If you have a WB Storybook docs tool (`docs-show`) that covers components, it wo
 - DrawerLauncher `alignment` is required (`"inlineEnd"`, `"inlineStart"` or `"blockEnd"`), and its `modal` is a `DrawerDialog` that needs one of `title`, `aria-label` or `aria-labelledby` plus `content`. Same `onClose` rule as ModalLauncher. `FlexibleDialog` is the unstructured dialog; use it when `OnePaneDialog` doesn't fit.
 - Combobox needs `selectionType` (`"single"` or `"multiple"`), `value` (a string, or an array when multiple) and `children` of `OptionItem`s.
 - ModalLauncher `modal` is an OnePaneDialog element, or `${({ closeModal }) => html`<${OnePaneDialog} …/>`}` when the footer needs to close it. For a controlled modal, pass `opened` and `onClose`. Put `onClose` on the `ModalLauncher`, never on the `OnePaneDialog` inside it: WB throws when the dialog has its own `onClose`, and the page crashes the moment the modal opens.
+- `Heading` with `tag="p"` keeps the browser's 1em paragraph margin (h1–h6, span and div have none, and BodyText resets its own), which stacks on a flex `gap`. For a big number or any non-heading text, use `tag="div"` or `"span"`, never `"p"`.
 - GemBadge/StreakBadge with `showIcon` and no `label` need `iconAriaLabel`.
 - `CompactCell` has only a `title`; use `DetailCell` (`subtitle1`, `subtitle2`) when you need subtitles.
+- Tooltip: always pass `variant="strong"` (the dark tooltip the design guidelines show; the default `subtle` is a light style).
 - A Tooltip wrapping an element that is already focusable (Button, IconButton) can take `forceAnchorFocusivity=${false}`.
 
 **Text size.** Keep `html { font-size: 62.5%; }` from the skeleton: WB sizes are `rem` on a 10px root, so `1.6rem` is 16px. Don't change the root size or set your own text sizes in raw `px`/`rem`; use WB Typography (`BodyText`, `Heading`) or the `--wb-font-*-size-*` variables. Text outside a WB component inherits the body's 16px.

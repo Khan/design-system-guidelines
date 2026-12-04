@@ -19,6 +19,8 @@ const { default: IconButton, ActivityIconButton } = await wb("icon-button");
 ## Get these right
 
 - `placement` is required (e.g. `"top"`).
+- Always `variant="strong"`: the dark, inverse tooltip in the design guidelines. WB's default `subtle` is the light style, which the guidelines don't show.
+- No end punctuation, and keep it to one line.
 - Wrapping an already-focusable element (Button, IconButton) can take `forceAnchorFocusivity=${false}`.
 
 ## Props

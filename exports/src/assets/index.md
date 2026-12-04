@@ -134,3 +134,17 @@ on which theme.
 | Khan Academy logo mark (light) | [brand/khan-academy-logo-mark.svg](brand/khan-academy-logo-mark.svg) |
 | Khan Academy logo mark (dark) | [brand/khan-academy-logo-mark-on-dark.svg](brand/khan-academy-logo-mark-on-dark.svg) |
 | Khanmigo | [brand/khanmigo.svg](brand/khanmigo.svg) |
+
+## Characters
+
+Stills of characters whose real versions are Rive animations in the frontend
+repo. Use them as placeholders in prototypes; don't animate or recolor them.
+Khanmigo's still is in [Brand marks](#brand-marks).
+
+| Character | File | Size |
+| --- | --- | --- |
+| Khanductor | [characters/khanductor.svg](characters/khanductor.svg) | 290×284 |
+| Racer: bun | [characters/racer-bun.svg](characters/racer-bun.svg) | 280×280 |
+| Racer: square | [characters/racer-square.svg](characters/racer-square.svg) | 280×280 |
+| Racer: circle | [characters/racer-circle.svg](characters/racer-circle.svg) | 280×280 |
+| Racer: clover | [characters/racer-clover.svg](characters/racer-clover.svg) | 280×280 |
