@@ -4,7 +4,7 @@
 // guide's import list so a Wonder Blocks bump can be checked in one page: no red error box, window.__errs
 // empty, and modal / menus / popover / tooltip / calendar themed in both themes.
   const [
-    { default: Button }, { default: IconButton }, { PhosphorIcon }, { Heading, BodyText }, { View }, { Strut },
+    { default: Button }, { default: IconButton }, { PhosphorIcon }, { Heading, BodyText }, { View },
     { Card }, { default: Pill }, { StatusBadge, NeutralBadge, DueBadge, GemBadge, StreakBadge }, { default: Banner },
     { TextField, TextArea, Checkbox, CheckboxGroup, RadioGroup, Choice }, { default: Switch },
     { SingleSelect, MultiSelect, OptionItem, ActionMenu, ActionItem },
@@ -13,7 +13,7 @@
     { CircularSpinner }, { CompactCell, DetailCell }, { default: SearchField }, { DatePicker },
     { default: BirthdayPicker }, { LabeledField }, { Temporal },
   ] = await Promise.all([
-    wb("button"), wb("icon-button"), wb("icon"), wb("typography"), wb("core"), wb("layout"),
+    wb("button"), wb("icon-button"), wb("icon"), wb("typography"), wb("core"),
     wb("card"), wb("pill"), wb("badge"), wb("banner"), wb("form"), wb("switch"), wb("dropdown"),
     wb("modal"), wb("popover"), wb("tooltip"), wb("toolbar"), wb("tabs"), wb("accordion"), wb("breadcrumbs"),
     wb("link"), wb("progress-spinner"), wb("cell"), wb("search-field"), wb("date-picker"),
@@ -74,9 +74,8 @@
           <${MultiSelect} selectedValues=${multi} onChange=${setMulti}><${OptionItem} label="Red" value="r" /><${OptionItem} label="Blue" value="b" /></${MultiSelect}>
           <${ActionMenu} menuText="Actions"><${ActionItem} label="Edit" onClick=${() => setLog("edit")} /><${ActionItem} label="Delete" onClick=${() => setLog("delete")} /></${ActionMenu}>
         </div>
-        <div style=${{ display: "flex", flexWrap: "wrap" }}>
+        <div style=${{ display: "flex", flexWrap: "wrap", gap: 16 }}>
           <${Card}><${BodyText}>Card one</${BodyText}></${Card}>
-          <${Strut} size=${16} />
           <${Card} paddingSize="small" elevation="low"><${BodyText}>Card two</${BodyText}></${Card}>
         </div>
         <${Tabs} aria-label="Sample tabs" selectedTabId=${tab} onTabSelected=${setTab} tabs=${[

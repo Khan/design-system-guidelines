@@ -416,17 +416,24 @@ Each card's README has its import line, the rules that are easy to get wrong, an
 | Banner | Feedback | `components/Banner/README.md` | A full-width message about the page or a section, with an optional action and dismiss. |
 | Tooltip | Feedback | `components/Tooltip/README.md` | A short hint that appears on hover or focus of its anchor. |
 | TextField | Inputs | `components/TextField/README.md` | A single-line text input, labelled and validated with `LabeledField`. |
+| TextArea | Inputs | `components/TextArea/README.md` | A multi-line text input for longer answers such as comments and feedback. |
 | Checkbox | Inputs | `components/Checkbox/README.md` | Checkboxes for on/off choices and for picking several options from a short list. |
 | RadioGroup | Inputs | `components/RadioGroup/README.md` | One choice from a short list, with every option visible. |
+| DatePicker | Inputs | `components/DatePicker/README.md` | A text field with a calendar for choosing a date, such as a due date. |
 | Switch | Inputs | `components/Switch/README.md` | A toggle for a setting that takes effect immediately. |
 | SingleSelect | Inputs | `components/SingleSelect/README.md` | A dropdown for choosing one option from a list; `MultiSelect` chooses several. |
+| MultiSelect | Inputs | `components/MultiSelect/README.md` | A dropdown for choosing several options from a list; `Combobox` adds typing to filter. |
 | ActionMenu | Actions | `components/ActionMenu/README.md` | A menu of actions behind one button, for secondary actions on an item. |
 | Modal | Overlays | `components/Modal/README.md` | `ModalLauncher` with an `OnePaneDialog` opens a focused task over the page. |
+| Drawer | Overlays | `components/Drawer/README.md` | `DrawerLauncher` with a `DrawerDialog` slides a side panel over the page for supporting content. |
 | Popover | Overlays | `components/Popover/README.md` | A small anchored panel with a title and a few lines of content. |
 | Tabs | Navigation | `components/Tabs/README.md` | Switches between panels of related content in one place. |
+| NavigationTabs | Navigation | `components/NavigationTabs/README.md` | Tab-styled links that move between pages of one area, such as a class's Progress and Roster. |
 | Accordion | Content | `components/Accordion/README.md` | Stacked sections that expand to show their content. |
+| Toolbar | Navigation | `components/Toolbar/README.md` | A header bar with a title and subtitle and room for actions on either side. |
 | Breadcrumbs | Navigation | `components/Breadcrumbs/README.md` | Shows where a page sits in a hierarchy, with links to its ancestors. |
 | DetailCell | Content | `components/DetailCell/README.md` | A list row with a title, up to two subtitles and accessories on either side. |
+| CompactCell | Content | `components/CompactCell/README.md` | A single-line list row with a title and optional accessories. |
 | SearchField | Inputs | `components/SearchField/README.md` | A text field with a search icon and a clear button. |
 | CircularSpinner | Feedback | `components/CircularSpinner/README.md` | An indeterminate loading indicator. |
 | ProgressBar | Data visualization | `components/ProgressBar/README.md` | A bar that shows a current value against a goal, optionally with an expected-by-today marker, in a chart container. |
