@@ -75,7 +75,7 @@
 
 - name: ActivityButton
   group: Actions
-  height: 96
+  height: 160
   summary: The chonky buttons for learner activities; `ActivityIconButton` is the icon-only one for practice tools.
   use:
     - "Only in the learner experience: primary and secondary actions in the core learning journey, like Continue, Check or Start quiz."
@@ -201,7 +201,7 @@
 
 - name: Banner
   group: Feedback
-  height: 140
+  height: 200
   summary: A full-width message about the page or a section, with an optional action and dismiss.
   use:
     - "`kind` matches the message: `info`, `success`, `warning` or `critical`."
@@ -219,7 +219,7 @@
 
 - name: Tooltip
   group: Feedback
-  height: 120
+  height: 300
   summary: A short hint that appears on hover or focus of its anchor.
   use:
     - A label for an icon-only control, or a one-line explanation. Longer content goes in a Popover.
@@ -382,7 +382,7 @@
 
 - name: MultiSelect
   group: Inputs
-  height: 280
+  height: 360
   summary: A dropdown for choosing several options from a list; `Combobox` adds typing to filter.
   use:
     - "`MultiSelect` for picking several classes, students or filters from a list; `isFilterable` adds a search box."
@@ -413,7 +413,7 @@
 
 - name: ActionMenu
   group: Actions
-  height: 100
+  height: 300
   summary: A menu of actions behind one button, for secondary actions on an item.
   use:
     - Edit, duplicate, archive and similar actions on a row or card.
@@ -537,7 +537,7 @@
 
 - name: Accordion
   group: Content
-  height: 170
+  height: 300
   summary: Stacked sections that expand to show their content.
   use:
     - Long, skimmable content such as FAQs or unit outlines, where people open one part at a time.
@@ -588,7 +588,7 @@
 
 - name: DetailCell
   group: Content
-  height: 150
+  height: 300
   summary: A list row with a title, up to two subtitles and accessories on either side.
   use:
     - Rows in lists of lessons, students or settings. A row with only a title is `CompactCell`.
@@ -607,7 +607,7 @@
 
 - name: CompactCell
   group: Content
-  height: 130
+  height: 190
   summary: A single-line list row with a title and optional accessories.
   use:
     - Dense lists of options, settings or links. Rows that need subtitles are `DetailCell`.
@@ -939,7 +939,7 @@
 
 - name: Shimmer
   group: Feedback
-  height: 230
+  height: 300
   pattern: true
   summary: Pulsing grey placeholder shapes that stand in for content while it loads.
   use:
