@@ -40,7 +40,7 @@ open a pull request.
 | One specific component | Its card under Components: when to use it, its import line, the rules that are easy to get wrong, and where its props live |
 | Product UI in a Wonder Blocks codebase | [product-ui.md](product-ui.md) |
 | Plain HTML page or prototype without React | [web-prototype.md](web-prototype.md) |
-| Slide deck | [slides.md](slides.md) |
+| Slide deck | [slides.md](slides.md): the template's title, section and end slides, then content layouts |
 | Diagram or flowchart | [diagrams.md](diagrams.md) |
 | Chart, stat card, data table, or data report | The pages linked from [Charts and data visualization](#charts-and-data-visualization) below |
 | Something else | This file plus the closest guide. State your assumptions. |
@@ -345,6 +345,7 @@ Use these files. Never draw, trace, or approximate a brand mark, even as a
 - In this design system the files are uploads: get each one by its upload id, one id per call, as the [asset catalog](asset-catalog.md) explains (`read_asset` with the id). Inline its SVG markup.
 - Pick the logo mark by theme: the light file on `thunderblocks` surfaces, the on-dark file on `syl-dark` surfaces. If one page switches themes, swap the file, or inline the SVG and set `style="fill: var(--wb-semanticColor-core-foreground-neutral-strong)"` on its shape so it follows the theme (a CSS variable doesn't work in the `fill="…"` attribute).
 - Don't recolor, stretch, crop, rotate, outline, or add effects beyond the theme swap above. Scale only, keeping the aspect ratio.
+- One exception: on the slide template's title and end slides the mark is white, `#FFFFFF`. The [slides guide](slides.md#title-section-and-end-slides) says how.
 - Add `role="img"` and an accessible name ("Khan Academy", "Khanmigo") when the mark carries meaning. Use `aria-hidden="true"` when it sits next to the same name in text.
 - For any other mark (the Khan Academy wordmark, partner or third-party logos), use an official asset if you have one. Otherwise leave a labeled placeholder and say so.
 

@@ -19,10 +19,9 @@ extend it with display sizes. These aren't tokens.
 
 | Role | Size / line height | Weight |
 | --- | --- | --- |
-| Hero (title slide, big number) | 96 / 104px | 800 (display only; extends the product weights) |
+| Hero (big number) | 96 / 104px | 800 (display only; extends the product weights) |
 | Display (statement) | 64 / 72px | 700 |
 | Slide title | 48 / 56px | 700 |
-| Section number (divider) | 48 / 56px | 700 |
 | Card title | 40 / 48px, or 32 / 40px in three-up and stat cards | 700 |
 | Quote | 40 / 48px | 600 |
 | Body | 28px on the canvas, 24px inside cards; line height 1.4 | 500 |
@@ -31,6 +30,7 @@ extend it with display sizes. These aren't tokens.
 
 Use `letter-spacing: -0.01em` to `-0.02em` on display sizes, and tabular
 figures for numbers. Font: Plus Jakarta Sans, sentence case.
+The title, section and end slides have their own type, in the next section.
 
 ## Surfaces and elevation
 
@@ -48,8 +48,8 @@ CSS.
 | Card radius | 24px | same | `radius_240`, the slide-frame radius |
 | Card padding | 48px | same | Use 32px in dense cards |
 | Text | `#151521` / secondary `#4A4C53` / subtle `#717279` | `#EDEDEE` / `#CBCBCD` / `#A0A1A4` | |
-| Accent fill | `#5753FA` with `#FFFFFF` text | `#5753FA` with `#FFFFFF` text | Filled shapes, badges, the focal stat card, the divider. One filled indigo element per slide |
-| Accent text, icons, lines | `#5753FA` | `#6C82FF` | An indigo word, icon, or quotation mark (not chart series; see layout 7). The fill color fails 3:1 on dark cards, so use this one |
+| Accent fill | `#5753FA` with `#FFFFFF` text | `#5753FA` with `#FFFFFF` text | Filled shapes, badges, the focal stat card. One filled indigo element per slide |
+| Accent text, icons, lines | `#5753FA` | `#6C82FF` | An indigo word, icon, or quotation mark (not chart series; see layout 5). The fill color fails 3:1 on dark cards, so use this one |
 
 Rules:
 
@@ -62,42 +62,101 @@ Rules:
 - **Spacing:** 48px between the slide title and the card row; content blocks are vertically centered when a slide has no title.
 - **Badges** on slides are 20 / 28px weight 700, 4px / 16px padding, and a 16px radius (the product's 8px, doubled). Arrows in delta badges can be text characters (↑ ↓).
 
+## Title, section and end slides
+
+Every deck opens with a title slide, splits into parts with section slides,
+and closes with an end slide. These three copy Khan Academy's slide template
+exactly. They don't use the canvas, cards or accent rules above, and they look
+the same in light and dark decks.
+
+All three share:
+
+- **Margins:** 96px on every side, the same as the grid.
+- **Type:** Plus Jakarta Sans, left-aligned, sentence case, no letter-spacing. Sizes are in px on the 1920×1080 canvas.
+- **Footer:** one line at x 96, centered on y 960: audience · Khan Academy · event, month year (for example "Internal · Khan Academy · Company update, September 2026"). 21px, weight 500, `#D9D9D9`.
+- **No cards, shadows, confetti shapes or other decoration.**
+
+| Text | Size / line height | Weight | Color |
+| --- | --- | --- | --- |
+| Slide title | 101 / 120px | 600 | `#FFFFFF` |
+| Subtitle (title slide) | 59 / 70px | 600 | `#FFFFFF` |
+| Part label (section slide) | 24px, ALL CAPS | 700 | `#FFFFFF` |
+| Footer | 21px | 500 | `#D9D9D9` |
+| Page number (section slide) | 21px | 400 | `#FFFFFF` |
+
+**The logo** is the Khan Academy logo mark from Brand
+([brand/khan-academy-logo-mark.svg](../assets/brand/khan-academy-logo-mark.svg)),
+recolored white. This is the one place the mark changes color. Change its
+`fill="#191918"` to `fill="#FFFFFF"` in the markup (in HTML you can use
+`fill="currentColor"` on the path and `color: #FFFFFF` on the `<svg>`
+instead). The hexagon should be 76×83px with its top-left corner at (96, 96).
+The file's 40×40 box has padding around the hexagon, so draw the whole SVG at
+95×95px with its top-left corner at (86, 90).
+
+### 1. Title slide
+
+```
+┌───────────────────────────────┬──────────────┐
+│  ⬢                            │              │
+│                               │  background  │
+│                               │  PNG         │
+│  Title (101px, 1–3 lines)     │  817×1080    │
+│  Subtitle (59px, 1 line)      │              │
+│                               │              │
+│  Footer (21px)                │              │
+└───────────────────────────────┴──────────────┘
+```
+
+- **Background:** `#191918`, full bleed.
+- **Art:** [slides/title-slide-background.png](../assets/slides/title-slide-background.png) on the right, 817×1080 at x 1103, y 0, full height and flush with the right edge. Don't crop, stretch, or tint it. It's a 1549×2048 PNG.
+- **Logo:** white, top left, as above.
+- **Title:** x 96, 975px wide. Its last line sits on y 688; extra lines grow upward.
+- **Subtitle:** x 96, 975px wide, one line ending at y 813 (32px below the title box).
+- **Footer:** as above. No page number.
+
+### 2. Section slide
+
+```
+┌──────────────────────────────────────────────┐
+│  PART ONE (24px, caps)                       │
+│                                              │
+│  Section title (101px)                       │
+│                                              │
+│                                              │
+│  Footer (21px)                           3   │
+└──────────────────────────────────────────────┘
+```
+
+- **Background:** `#5753FA` (`core-background-instructive-default`), full bleed. No art, no logo.
+- **Part label:** "PART ONE", "PART TWO" (the number spelled out), top at y 138, x 96.
+- **Title:** x 96, up to 1486px wide, vertically centered on y 448. One line is best.
+- **Footer:** as above, plus the page number right-aligned to x 1824 on the same line.
+
+### 3. End slide
+
+```
+┌──────────────────────────────────────────────┐
+│  ⬢                                           │
+│                                              │
+│                                              │
+│  Thank you! (101px)                          │
+│                                              │
+│                                              │
+│  Footer (21px)                               │
+└──────────────────────────────────────────────┘
+```
+
+- **Background:** `#191918`, full bleed. No art.
+- **Logo:** white, top left, as above.
+- **Title:** "Thank you!" or a short closing line, x 96, 975px wide, last line on y 688, like the title slide.
+- No subtitle and no page number. **Footer:** as above.
+
 ## Layouts
 
-Each layout names the one element that carries the indigo accent.
+For the slides between the title and the end. Each layout names the one
+element that carries the indigo accent.
 
-### 1. Title
-
-```
-┌──────────────────────────────────────────────┐
-│                                         ◆ ●  │
-│                                           ▲  │
-│  Hero title (96px, 2 lines max)              │
-│  Subtitle (28px, secondary)                  │
-│                                              │
-│  Presenter · date (20px, subtle)             │
-└──────────────────────────────────────────────┘
-```
-
-- Full-bleed card-fill canvas (`#FFFFFF`; dark `#252531`), the one layout that doesn't use the subtle canvas. **No cards.**
-- Title spans columns 1–8. Geometric accent shapes (graphics palette) cluster in the top-right corner, clear of the text.
-- **Accent:** one indigo shape in the cluster. Draw the other shapes from non-blue hues in the graphics palette.
-
-### 2. Section divider
-
-```
-┌──────────────────────────────────────────────┐
-│██████████████████████████████████████████████│
-│██  02                                      ██│
-│██  Section title (64px, knockout)          ██│
-│██████████████████████████████████████████████│
-└──────────────────────────────────────────────┘
-```
-
-- Full-bleed `#5753FA` fill with `#FFFFFF` text, in both themes. (A neutral alternative is `#151521` with `#FFFFFF` text; in dark that's `#FFFFFF` with `#151521`.) **No cards.**
-- **Accent:** the fill itself. Use dividers sparingly; they're the loudest slide in the deck.
-
-### 3. Statement / key idea
+### 1. Statement / key idea
 
 ```
 ┌──────────────────────────────────────────────┐
@@ -112,7 +171,7 @@ Each layout names the one element that carries the indigo accent.
 - One centered card on the canvas, spanning columns 3–10. **This card gets `boxShadow.low`.**
 - **Accent:** a single word, underline, or small shape in the accent text color. Don't fill the card.
 
-### 4. Two-column
+### 2. Two-column
 
 ```
 ┌──────────────────────────────────────────────┐
@@ -129,7 +188,7 @@ Each layout names the one element that carries the indigo accent.
 - Neither card is lifted, unless one is the recommendation. Then lift that one.
 - **Accent:** a small filled indigo badge (for example "Recommended") on the lifted card. Without a recommendation, use one word in the slide title in the accent text color instead.
 
-### 5. Three-up cards
+### 3. Three-up cards
 
 ```
 ┌──────────────────────────────────────────────┐
@@ -148,7 +207,7 @@ Each layout names the one element that carries the indigo accent.
 - Use intent-subtle backgrounds (`core-background-<intent>-subtle`) only when the cards *mean* success, warning, or critical, and pair them with an icon or label.
 - **Accent:** icons in the accent text color; card fills stay neutral. No card is lifted.
 
-### 6. Big number / stats
+### 4. Big number / stats
 
 ```
 ┌──────────────────────────────────────────────┐
@@ -166,7 +225,7 @@ Each layout names the one element that carries the indigo accent.
 - One card may be the **focal stat**: an indigo-filled card (`#5753FA`, border the same color) with all text, including labels, in `#FFFFFF`. That's the slide's one accent. It isn't lifted, and neither is any other card.
 - Deltas are small badges with an arrow icon, never color alone: success is `#E3F7E3` with `#24432D` text (dark `#1A2924` / `#D5F3D5`), and critical is `#FFEBEB` with `#8E1C1C` (dark `#3B141A` / `#FBB1B1`).
 
-### 7. Chart + takeaway
+### 5. Chart + takeaway
 
 ```
 ┌──────────────────────────────────────────────┐
@@ -183,7 +242,7 @@ Each layout names the one element that carries the indigo accent.
 - Build the chart from the pages linked in [Charts and data visualization](../DESIGN.md#charts-and-data-visualization). Its colors come from their color roles, not the graphics palette or the indigo accent. The chart card itself follows this guide's card rules.
 - **Accent:** the lifted takeaway card.
 
-### 8. Quote / testimonial
+### 6. Quote / testimonial
 
 ```
 ┌──────────────────────────────────────────────┐

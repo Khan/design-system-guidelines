@@ -1,6 +1,7 @@
 # Khan Academy assets
 
-Official SVGs for Khan Academy concepts. Use these files instead of drawing
+Official SVGs for Khan Academy concepts, plus the slide template's background
+art. Use these files instead of drawing
 your own or swapping in a lookalike. Paths are relative to this file. When to
 use each kind is in the core [DESIGN.md](README.md#khan-academy-icons).
 
@@ -135,6 +136,16 @@ on which theme.
 | Khan Academy logo mark (light) | [assets/Brand/khan-academy-logo-mark.svg](assets/Brand/khan-academy-logo-mark.svg) |
 | Khan Academy logo mark (dark) | [assets/Brand/khan-academy-logo-mark-on-dark.svg](assets/Brand/khan-academy-logo-mark-on-dark.svg) |
 | Khanmigo | [assets/Brand/khanmigo.svg](assets/Brand/khanmigo.svg) |
+
+## Slide template
+
+| Use | File | Size |
+| --- | --- | --- |
+| Title slide background (right-hand shape panel) | [assets/Slides/title-slide-background.png](assets/Slides/title-slide-background.png) | 1549×2048 PNG |
+
+A PNG, not an SVG: insert the file as an image, or in an artifact use it as a
+`data:image/png;base64,…` URI. Placement is in the slides guide's "Title,
+section and end slides".
 
 ## Characters
 
