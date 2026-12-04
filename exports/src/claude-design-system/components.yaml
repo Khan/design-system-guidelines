@@ -360,7 +360,7 @@
 
 - name: SingleSelect
   group: Inputs
-  height: 120
+  height: 220
   summary: A dropdown for choosing one option from a list; `MultiSelect` chooses several.
   use:
     - Seven or more options, or when space is tight. Fewer options read better as a RadioGroup.
@@ -457,7 +457,7 @@
 
 - name: Drawer
   group: Overlays
-  height: 100
+  height: 400
   summary: "`DrawerLauncher` with a `DrawerDialog` slides a side panel over the page for supporting content."
   use:
     - Details a person wants to glance at while keeping the page behind them: a student's profile, filters, a help panel.
@@ -479,7 +479,7 @@
 
 - name: Popover
   group: Overlays
-  height: 100
+  height: 180
   summary: A small anchored panel with a title and a few lines of content.
   use:
     - Extra detail or a short form tied to one control. A one-line hint is a Tooltip.
@@ -524,12 +524,15 @@
   rules:
     - "Each `NavigationTabItem` wraps a `Link` with a hash `href` in an artifact, and `current` marks the open page."
     - "`aria-label` names the navigation."
+    - "Set `animated` so the underline slides between tabs, unless the reader prefers reduced motion: `animated=${!matchMedia(\"(prefers-reduced-motion: reduce)\").matches}`."
   docs: [design-components/tabs.mdx]
   types: tabs dist/components/navigation-tabs.d.ts
   imports: ['const { Tabs, NavigationTabs, NavigationTabItem } = await wb("tabs");', 'const { default: Link } = await wb("link");']
-  state: const [page, setPage] = React.useState("progress");
+  state: |
+    const [page, setPage] = React.useState("progress");
+    const animated = !matchMedia("(prefers-reduced-motion: reduce)").matches;
   render: |
-    <${NavigationTabs} aria-label="Class pages">
+    <${NavigationTabs} aria-label="Class pages" animated=${animated}>
       <${NavigationTabItem} current=${page === "progress"}><${Link} href="#progress" onClick=${() => setPage("progress")}>Progress</${Link}></${NavigationTabItem}>
       <${NavigationTabItem} current=${page === "roster"}><${Link} href="#roster" onClick=${() => setPage("roster")}>Roster</${Link}></${NavigationTabItem}>
       <${NavigationTabItem} current=${page === "settings"}><${Link} href="#settings" onClick=${() => setPage("settings")}>Settings</${Link}></${NavigationTabItem}>
@@ -543,18 +546,21 @@
     - Long, skimmable content such as FAQs or unit outlines, where people open one part at a time.
   rules:
     - "`children` must be an array: two or more `AccordionSection`s, or a single one wrapped in `[…]`."
+    - "Set `animated` so sections slide open, unless the reader prefers reduced motion: `animated=${!matchMedia(\"(prefers-reduced-motion: reduce)\").matches}`."
   docs: []
   types: accordion dist/components/accordion.d.ts
   imports: ['const { Accordion, AccordionSection } = await wb("accordion");']
+  state: |
+    const animated = !matchMedia("(prefers-reduced-motion: reduce)").matches;
   render: |
-    <${Accordion}>${[
+    <${Accordion} animated=${animated}>${[
       html`<${AccordionSection} key="1" header="Unit 1: Expressions">Five lessons and a quiz.</${AccordionSection}>`,
       html`<${AccordionSection} key="2" header="Unit 2: Equations">Six lessons and a unit test.</${AccordionSection}>`,
     ]}</${Accordion}>
 
 - name: Toolbar
   group: Navigation
-  height: 90
+  height: 110
   summary: A header bar with a title and subtitle and room for actions on either side.
   use:
     - The top of a page or panel: back button on the left, actions on the right.

@@ -20,6 +20,7 @@ const { default: Link } = await wb("link");
 
 - Each `NavigationTabItem` wraps a `Link` with a hash `href` in an artifact, and `current` marks the open page.
 - `aria-label` names the navigation.
+- Set `animated` so the underline slides between tabs, unless the reader prefers reduced motion: `animated=${!matchMedia("(prefers-reduced-motion: reduce)").matches}`.
 
 ## Props
 
