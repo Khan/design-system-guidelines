@@ -429,6 +429,7 @@
       "date-picker": "1.2.7",
       "birthday-picker": "4.2.10",
       "labeled-field": "4.3.9",
+      "filters": "0.1.2",
       "theming": "4.1.0"
     }
   }

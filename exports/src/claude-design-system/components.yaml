@@ -225,6 +225,8 @@
     - A label for an icon-only control, or a one-line explanation. Longer content goes in a Popover.
   rules:
     - "`placement` is required (e.g. `\"top\"`)."
+    - "Always `variant=\"strong\"`: the dark, inverse tooltip in the design guidelines. WB's default `subtle` is the light style, which the guidelines don't show."
+    - No end punctuation, and keep it to one line.
     - "Wrapping an already-focusable element (Button, IconButton) can take `forceAnchorFocusivity=${false}`."
   docs: [design-components/tooltips.mdx]
   types: tooltip dist/components/tooltip.d.ts
@@ -233,7 +235,7 @@
   state: const [opened] = React.useState(true);
   render: |
     <div className="row pad-top">
-      <${Tooltip} content="Scores update every night" placement="top" opened=${opened} forceAnchorFocusivity=${false}>
+      <${Tooltip} content="Scores update every night" placement="top" variant="strong" opened=${opened} forceAnchorFocusivity=${false}>
         <${IconButton} icon=${infoIcon} aria-label="About scores" kind="tertiary" />
       </${Tooltip}>
     </div>
@@ -843,6 +845,7 @@
   rules:
     - "Each card: a label (sentence case, 1 to 3 words), a value, and optional context. Units stay with the value: \"−7 pts\", not a \"Growth (pts)\" label."
     - "A change goes in a StatusBadge with only the value and arrow (\"↓ 1\"); the words stay outside (\"subject at risk\"). The kind follows meaning, not direction: success when the change is good, warning when it's bad. More students needing help going up is a warning."
+    - "Spacing: generous padding (`--wb-sizing-size_240`) and a tight 4px `gap` between label, value and context. Set the value with `Heading tag=\"div\"`, not `tag=\"p\"`: a `p` keeps the browser's paragraph margin and pushes the lines apart."
     - "Cards in a row share one height and wrap to 2, then 1. No controls and no last-updated footer."
     - "A View link only when there's a detail view, at the bottom of the card after the context, its visible text naming the metric: \"View classes on target\". Never a bare \"View\" or \"View ›\", even with an `aria-label`: sighted readers need the words too. The card itself isn't a link."
     - "No data yet: \"—\" as the value and \"No data yet\" as the context."
@@ -850,28 +853,28 @@
   imports: ['const { Heading, BodyText, BodyMonospace } = await wb("typography");', 'const { Badge, StatusBadge, NeutralBadge, DueBadge, GemBadge, StreakBadge } = await wb("badge");', 'const { default: Link } = await wb("link");']
   state: |
     const subtle = { color: "var(--wb-semanticColor-core-foreground-neutral-subtle)" };
-    const card = { flex: "1 1 180px", background: "var(--wb-semanticColor-core-background-base-default)", border: "var(--wb-border-width-thin) solid var(--wb-semanticColor-core-border-neutral-subtle)", borderRadius: "var(--wb-border-radius-radius_120)", padding: "var(--wb-sizing-size_160)", display: "flex", flexDirection: "column", gap: "var(--wb-sizing-size_080)" };
+    const card = { flex: "1 1 180px", background: "var(--wb-semanticColor-core-background-base-default)", border: "var(--wb-border-width-thin) solid var(--wb-semanticColor-core-border-neutral-subtle)", borderRadius: "var(--wb-border-radius-radius_120)", padding: "var(--wb-sizing-size_240)", display: "flex", flexDirection: "column", gap: "var(--wb-sizing-size_040)" };
   render: |
     <div className="stack" style=${{ maxWidth: 680 }}>
       <${Heading} size="medium" tag="h2">District overview</${Heading}>
       <div className="row top" style=${{ alignItems: "stretch" }}>
         <div style=${card}>
-          <${BodyText} size="small" style=${subtle}>Students assessed</${BodyText}>
-          <${Heading} size="large" tag="p">11,033</${Heading}>
-          <${BodyText} size="small" style=${subtle}>40% of total students assessed</${BodyText}>
+          <${BodyText} style=${subtle}>Students assessed</${BodyText}>
+          <${Heading} size="xxlarge" tag="div">11,033</${Heading}>
+          <${BodyText} style=${subtle}>40% of total students assessed</${BodyText}>
         </div>
         <div style=${card}>
-          <${BodyText} size="small" style=${subtle}>Subjects on target</${BodyText}>
-          <${Heading} size="large" tag="p">2 of 3</${Heading}>
+          <${BodyText} style=${subtle}>Subjects on target</${BodyText}>
+          <${Heading} size="xxlarge" tag="div">2 of 3</${Heading}>
           <div className="row" style=${{ justifyContent: "space-between", gap: "var(--wb-sizing-size_080)" }}>
-            <div className="row" style=${{ gap: "var(--wb-sizing-size_080)" }}><${StatusBadge} kind="warning" label="↓ 1" /><${BodyText} size="small" style=${subtle}>subject at risk</${BodyText}></div>
+            <div className="row" style=${{ gap: "var(--wb-sizing-size_080)" }}><${StatusBadge} kind="warning" label="↓ 1" /><${BodyText} style=${subtle}>subject at risk</${BodyText}></div>
             <${Link} href="#subjects">View subjects on target</${Link}>
           </div>
         </div>
         <div style=${card}>
-          <${BodyText} size="small" style=${subtle}>District growth</${BodyText}>
-          <${Heading} size="large" tag="p">—</${Heading}>
-          <${BodyText} size="small" style=${subtle}>No data yet</${BodyText}>
+          <${BodyText} style=${subtle}>District growth</${BodyText}>
+          <${Heading} size="xxlarge" tag="div">—</${Heading}>
+          <${BodyText} style=${subtle}>No data yet</${BodyText}>
         </div>
       </div>
     </div>
@@ -931,3 +934,235 @@
         </tr>`)}
       </tbody>
     </table>
+
+- name: Shimmer
+  group: Feedback
+  height: 230
+  pattern: true
+  summary: Pulsing grey placeholder shapes that stand in for content while it loads.
+  use:
+    - A page, card or filter whose data is still loading. Match the shapes to the content that will replace it (a heading line, text lines, a circle for an avatar, a block for a card).
+    - "Frontend-only pattern: the real component, `Shimmer` in the frontend repo, isn't in Wonder Blocks yet. Engineers should use it, not copy this markup."
+    - Waiting on an action the user started (saving, submitting) is a CircularSpinner, not a shimmer.
+  rules:
+    - "Each shape is a `div` with `--wb-semanticColor-core-background-neutral-subtle` and radius `--wb-sizing-size_160` (a circle is `50%`). Text-line height is the matching `--wb-font-body-lineHeight-*` or `--wb-font-heading-lineHeight-*`, so the layout doesn't jump when the content arrives."
+    - "The pulse is opacity 0.4 → 1 → 0.4 over 2s, forever. Define the `@keyframes` in a `<style>` (as the preview does) and turn it off under `@media (prefers-reduced-motion: reduce)`."
+    - "Mark the loading region `aria-busy=\"true\"` and give it one visually hidden or `aria-label`led \"Loading\" message. The shapes themselves are `aria-hidden`."
+    - No text, icons or spinners inside a shimmer shape.
+  docs: []
+  imports: ['const { Heading, BodyText, BodyMonospace } = await wb("typography");']
+  state: |
+    const bar = (w, h, extra) => ({ width: w, height: h, borderRadius: "var(--wb-sizing-size_160)", background: "var(--wb-semanticColor-core-background-neutral-subtle)", animation: "shimmer-pulse 2s infinite", ...extra });
+  render: |
+    <div className="stack" style=${{ maxWidth: 520 }} aria-busy="true" aria-label="Loading class report">
+      <style>${"@keyframes shimmer-pulse { 0%, 100% { opacity: 0.4 } 50% { opacity: 1 } } @media (prefers-reduced-motion: reduce) { [style*='shimmer-pulse'] { animation: none !important } }"}</style>
+      <div className="row" style=${{ gap: "var(--wb-sizing-size_160)" }} aria-hidden="true">
+        <div style=${bar(64, 64, { borderRadius: "50%" })} />
+        <div className="stack" style=${{ flex: 1, gap: "var(--wb-sizing-size_080)" }}>
+          <div style=${bar("55%", "var(--wb-font-heading-lineHeight-large)")} />
+          <div style=${bar("90%", "var(--wb-font-body-lineHeight-medium)")} />
+        </div>
+      </div>
+      <div className="row" aria-hidden="true">
+        <div style=${bar(120, 56, { borderRadius: "var(--wb-border-radius-radius_120)" })} />
+        <div style=${bar(120, 56, { borderRadius: "var(--wb-border-radius-radius_120)" })} />
+        <div style=${bar(120, 56, { borderRadius: "var(--wb-border-radius-radius_120)" })} />
+      </div>
+      <div className="stack" style=${{ gap: "var(--wb-sizing-size_080)" }} aria-hidden="true">
+        <div style=${bar("100%", "var(--wb-font-body-lineHeight-medium)")} />
+        <div style=${bar("100%", "var(--wb-font-body-lineHeight-medium)")} />
+        <div style=${bar("60%", "var(--wb-font-body-lineHeight-medium)")} />
+      </div>
+    </div>
+
+- name: ProgressStepper
+  group: Navigation
+  height: 340
+  pattern: true
+  summary: Shows where someone is in a multi-step flow, either as segmented bars with a counter or as named steps.
+  use:
+    - "A 3 to 6 step, ordered flow with a known end (onboarding, assigning content). Steps that can be done in any order are a checklist; two steps or fewer is a single page or modal."
+    - "Simple: bars plus \"1 of 4\", no labels, bottom left of a full-screen flow, not clickable. Complex: named steps with a progress underline, top center of the page, when steps need names or people may go back."
+    - "Frontend-only pattern: Wonder Blocks and the frontend repo have no ProgressStepper yet. This is built from HTML, tokens and WB parts to match the design guidelines."
+  rules:
+    - "Simple: one bar per step, each about 80px wide and 8px tall with a 4px gap; done bars use `--wb-semanticColor-core-background-instructive-default`, the rest `--wb-semanticColor-core-border-neutral-subtle`; only the outer ends are rounded. The counter reads \"1 of 4\"."
+    - "Complex: a done step shows a check-circle in `--wb-semanticColor-core-foreground-instructive-default`; the current step is bold `foreground-neutral-strong`; later steps are `foreground-neutral-subtle`. Chevrons separate steps. A 4px underline fills to the finished share of the flow."
+    - "Labels are one or two words naming the stage (\"Review\", not \"Review & assign\"), never commands."
+    - "Give the complex stepper `<nav aria-label>` with an ordered list and `aria-current=\"step\"` on the current step; the simple one exposes the counter text."
+  docs: [design-components/progress-stepper.mdx]
+  imports: ['const { Heading, BodyText, BodyMonospace } = await wb("typography");', 'const { default: Button, ActivityButton } = await wb("button");', 'const { PhosphorIcon } = await wb("icon");']
+  icons: {checkIcon: check-circle-fill, caretIcon: caret-right}
+  state: |
+    const subtle = { color: "var(--wb-semanticColor-core-foreground-neutral-subtle)" };
+    const steps = ["Course", "Content", "Order", "Dates", "Review"];
+    const current = 1;
+  render: |
+    <div className="stack" style=${{ gap: "var(--wb-sizing-size_400)" }}>
+      <div className="row" style=${{ justifyContent: "space-between", gap: "var(--wb-sizing-size_240)" }}>
+        <div className="row" style=${{ gap: "var(--wb-sizing-size_160)" }}>
+          <${BodyText} weight="semi">1 of 4</${BodyText}>
+          <div style=${{ display: "flex", gap: 4 }} aria-hidden="true">
+            ${[0, 1, 2, 3].map((i) => html`<div key=${i} style=${{ width: 80, height: 8, background: i === 0 ? "var(--wb-semanticColor-core-background-instructive-default)" : "var(--wb-semanticColor-core-border-neutral-subtle)", borderRadius: i === 0 ? "8px 0 0 8px" : i === 3 ? "0 8px 8px 0" : 0 }} />`)}
+          </div>
+        </div>
+        <${Button} kind="tertiary">Back</${Button}>
+      </div>
+      <nav aria-label="Assign content steps" style=${{ position: "relative", paddingBottom: "var(--wb-sizing-size_160)" }}>
+        <ol className="row" style=${{ listStyle: "none", margin: 0, padding: 0, justifyContent: "center", gap: "var(--wb-sizing-size_160)" }}>
+          ${steps.map((s, i) => html`<li key=${s} className="row" style=${{ gap: "var(--wb-sizing-size_080)" }} aria-current=${i === current ? "step" : undefined}>
+            ${i < current && html`<${PhosphorIcon} icon=${checkIcon} size="medium" style=${{ color: "var(--wb-semanticColor-core-foreground-instructive-default)" }} />`}
+            <${BodyText} size="large" weight=${i === current ? "bold" : "medium"} style=${i <= current ? undefined : subtle}>${s}</${BodyText}>
+            ${i < steps.length - 1 && html`<${PhosphorIcon} icon=${caretIcon} size="small" style=${subtle} />`}
+          </li>`)}
+        </ol>
+        <div style=${{ position: "absolute", left: 0, right: 0, bottom: 0, height: 4, background: "var(--wb-semanticColor-core-background-neutral-subtle)" }}>
+          <div style=${{ width: `${(current / steps.length) * 100}%`, height: "100%", background: "var(--wb-semanticColor-core-background-instructive-default)" }} />
+        </div>
+      </nav>
+    </div>
+
+- name: Toast
+  group: Feedback
+  height: 330
+  pattern: true
+  summary: A dark, dismissible message at the bottom of the screen that confirms or reports something without blocking the page.
+  use:
+    - "Low-urgency, transient feedback: \"Question saved\", \"Student removed\" with Undo, \"No internet connection\". An error that blocks progress is a Banner or Modal; anything long or high-stakes is a dialog."
+    - "Frontend-only pattern: the real `Toast` lives in the frontend repo (`libs/component/toast`) and isn't in Wonder Blocks yet. Engineers should use it, not copy this markup."
+  rules:
+    - "Always the system type icon first (success, critical, info, warning), never a custom one. Colors are `--wb-semanticColor-feedback-{kind}-strong-{background|border|text|icon}`; radius `--wb-border-radius-radius_080`, padding `--wb-sizing-size_160`, shadow `--wb-boxShadow-high`."
+    - "One line of text with no end punctuation for a single statement; passive voice, object first (\"Students removed\"). At most one action, a single verb (\"Undo\", \"View\"), and only when it makes sense."
+    - "Success and info toasts have a dismiss X; an error toast does not. Toasts don't auto-dismiss."
+    - "Bottom center, fixed, never over a primary action. `role=\"status\"` (polite) for success and info, `role=\"alert\"` for errors."
+  docs: [design-components/toasts.mdx]
+  imports: ['const { Heading, BodyText, BodyMonospace } = await wb("typography");', 'const { default: Button, ActivityButton } = await wb("button");', 'const { default: IconButton, ActivityIconButton } = await wb("icon-button");', 'const { PhosphorIcon } = await wb("icon");']
+  icons: {successIcon: confetti-fill, criticalIcon: warning-fill, infoIcon: info-fill, xIcon: x}
+  state: |
+    const Toast = ({ kind, icon, text, action, dismissible }) => html`
+      <div role=${kind === "critical" ? "alert" : "status"} style=${{ display: "flex", alignItems: "center", gap: "var(--wb-sizing-size_120)", padding: "var(--wb-sizing-size_160)", maxWidth: "fit-content", borderRadius: "var(--wb-border-radius-radius_080)", border: "var(--wb-border-width-thin) solid var(--wb-semanticColor-feedback-" + kind + "-strong-border)", background: "var(--wb-semanticColor-feedback-" + kind + "-strong-background)", color: "var(--wb-semanticColor-feedback-" + kind + "-strong-text)", boxShadow: "var(--wb-boxShadow-high)" }}>
+        <${PhosphorIcon} icon=${icon} size="medium" role="img" aria-label=${kind} style=${{ flexShrink: 0, color: "var(--wb-semanticColor-feedback-" + kind + "-strong-icon)" }} />
+        <${BodyText} weight="semi" style=${{ color: "inherit" }}>${text}</${BodyText}>
+        ${action && html`<${Button} kind="tertiary" size="small" actionType="neutral" labelStyle=${{ color: "var(--wb-semanticColor-feedback-" + kind + "-strong-text)", overflow: "visible" }}>${action}</${Button}>`}
+        ${dismissible && html`<${IconButton} icon=${xIcon} aria-label="Dismiss notification" kind="tertiary" size="small" style=${{ color: "var(--wb-semanticColor-feedback-" + kind + "-strong-text)" }} />`}
+      </div>`;
+  render: |
+    <div className="stack">
+      <${Toast} kind="success" icon=${successIcon} text="Question saved" dismissible=${true} />
+      <${Toast} kind="success" icon=${successIcon} text="Question deleted" action="Undo" dismissible=${true} />
+      <${Toast} kind="info" icon=${infoIcon} text="Password copied" dismissible=${true} />
+      <${Toast} kind="critical" icon=${criticalIcon} text="No internet connection" />
+    </div>
+
+- name: ExclusiveCategoryFilter
+  group: Inputs
+  height: 130
+  summary: A row of pill options that narrows a list to one category at a time; the first option is usually "All".
+  use:
+    - "A list or grid users narrow by one category (All, Math, Science, Reading), 2 to 6 options with \"All\" included. Past six options, use a SingleSelect."
+    - "Not for more than one filter dimension (use the filter bar), more than one category at once (checkbox group), or changing how data is shown (segmented control)."
+  rules:
+    - "Needs `label` (the group's accessible name), `options` (`{ value, label }`), `selectedValue` and `onChange(value)`. Exactly one option is always selected."
+    - "Put it directly above the results it filters, after any search field; selecting applies at once, with no Apply step. Wrap options onto the next line; never scroll them sideways."
+    - "It is not an active filter and needs no \"Clear all\": \"All\" is the reset."
+  docs: [design-components/exclusive-category-filter.mdx]
+  types: filters dist/components/exclusive-category-filter.d.ts
+  imports: ['const { ExclusiveCategoryFilter } = await wb("filters");']
+  state: const [category, setCategory] = React.useState("all");
+  render: |
+    <${ExclusiveCategoryFilter} label="Tool type" selectedValue=${category} onChange=${setCategory} options=${[
+      { value: "all", label: "All" },
+      { value: "plan", label: "Plan" },
+      { value: "create", label: "Create" },
+      { value: "assess", label: "Assess" },
+    ]} />
+
+- name: SegmentedControl
+  group: Inputs
+  height: 190
+  pattern: true
+  summary: Two to five connected segments that switch how the same data is shown; exactly one is always selected.
+  use:
+    - "Switching the format (Chart, Table), grouping (Schools, Grades, Teachers) or time scale (Day, Week, Month) of the same data. Place it directly above the content it changes."
+    - "Not for different content (Tabs), narrowing a list (ExclusiveCategoryFilter), a date range (date filter), more than five options (SingleSelect), a submitted form (RadioGroup) or on/off (Switch)."
+    - "Frontend-only pattern: Wonder Blocks has no SegmentedControl yet, and the frontend repo's old `segmented-control` is a different, tab-style control. This is built from HTML and tokens to match the design guidelines."
+  rules:
+    - "Connected buttons in a `role=\"radiogroup\"` with an `aria-label`; each is `role=\"radio\"` with `aria-checked`. Never wrap onto a second line or scroll."
+    - "Unselected: `--wb-semanticColor-core-border-neutral-subtle` border and `foreground-neutral-subtle` text. Selected: `background-instructive-subtle`, a 2px `border-instructive-default` outline and `foreground-instructive-default` text. Outer corners `--wb-border-radius-radius_080`, height `--wb-sizing-size_400`."
+    - "Text segments by default; icon-only (every icon widely known, such as chart, table, list) needs `aria-label` on each, and never mix icon and text segments."
+    - "Selecting applies at once and is not a filter: it doesn't count as an active filter or reset with Clear all. Default to the most common view, usually the first."
+  docs: [design-components/segmented-control.mdx]
+  imports: ['const { Heading, BodyText, BodyMonospace } = await wb("typography");', 'const { PhosphorIcon } = await wb("icon");']
+  icons: {chartIcon: chart-line, tableIcon: table}
+  state: |
+    const [scale, setScale] = React.useState("month");
+    const [view, setView] = React.useState("chart");
+    const Segmented = ({ label, options, value, onChange }) => html`
+      <div role="radiogroup" aria-label=${label} style=${{ display: "inline-flex" }}>
+        ${options.map((o, i) => {
+          const on = o.value === value;
+          return html`<button key=${o.value} type="button" role="radio" aria-checked=${on} aria-label=${o.icon ? o.label : undefined} onClick=${() => onChange(o.value)}
+            style=${{ position: "relative", zIndex: on ? 1 : 0, height: "var(--wb-sizing-size_400)", minWidth: o.icon ? "var(--wb-sizing-size_400)" : 76, padding: "0 var(--wb-sizing-size_160)", marginLeft: i ? -1 : 0, cursor: "pointer", font: "inherit",
+              border: on ? "2px solid var(--wb-semanticColor-core-border-instructive-default)" : "1px solid var(--wb-semanticColor-core-border-neutral-subtle)",
+              background: on ? "var(--wb-semanticColor-core-background-instructive-subtle)" : "transparent",
+              color: on ? "var(--wb-semanticColor-core-foreground-instructive-default)" : "var(--wb-semanticColor-core-foreground-neutral-subtle)",
+              borderRadius: i === 0 ? "var(--wb-border-radius-radius_080) 0 0 var(--wb-border-radius-radius_080)" : i === options.length - 1 ? "0 var(--wb-border-radius-radius_080) var(--wb-border-radius-radius_080) 0" : 0 }}>
+            ${o.icon ? html`<${PhosphorIcon} icon=${o.icon} size="medium" />` : html`<${BodyText} tag="span" weight="medium" style=${{ color: "inherit" }}>${o.label}</${BodyText}>`}
+          </button>`;
+        })}
+      </div>`;
+  render: |
+    <div className="stack">
+      <${Segmented} label="Time scale" value=${scale} onChange=${setScale} options=${[{ value: "day", label: "Day" }, { value: "week", label: "Week" }, { value: "month", label: "Month" }]} />
+      <${Segmented} label="View" value=${view} onChange=${setView} options=${[{ value: "chart", label: "Chart", icon: chartIcon }, { value: "table", label: "Table", icon: tableIcon }]} />
+    </div>
+
+- name: Khanmigo
+  group: Characters
+  height: 190
+  pattern: true
+  summary: "Khanmigo, Khan Academy's AI coach and mascot: the learner's guide and the teacher's assistant."
+  use:
+    - "Tutoring and hints during practice or assignments, motivation (gems, accessories) for learners, and the assistant entry point for teachers. Not for navigation, critical system alerts or summative assessments (Khanductor or no mascot there)."
+    - "Placement: embedded in the learner's practice or chat frame, or a side panel for chat; for teachers and admins, a persistent \"Ask Khanmigo Assistant\" button at the top right of the header and the concierge frame on the dashboard."
+    - "Size: large for learners (except chat on mobile or at 175%+ zoom); teachers and admins get a separate small version inside buttons or search fields, never the large one scaled down."
+    - "Frontend-only: the real Khanmigo is `AnimatedKhanmigo` in the frontend repo (`libs/component/khanmigo-animated`), not Wonder Blocks."
+  rules:
+    - "The real character is a hand-animated Rive file that only the frontend component can render. Don't animate, redraw or approximate it with CSS, SVG motion or another Rive setup."
+    - "In a prototype, show a static placeholder where Khanmigo goes. This card uses the official still `assets/brand/khanmigo.svg`, inlined; keep its footprint and don't recolor it or add accessories."
+    - Engineers use the frontend component. Learners can pick a color, hats and glasses and unlock special versions; teachers and admins never get customization.
+    - One tutor character only: never show another character as the tutor or guide.
+  docs: [design-components/khanmigo.mdx]
+  imports: []
+  render: |
+    <div className="row" style=${{ gap: "var(--wb-sizing-size_240)", alignItems: "flex-end" }}>
+      <svg role="img" aria-label="Khanmigo" width="65" height="71" viewBox="0 0 65 71" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path fill-rule="evenodd" clip-rule="evenodd" d="M4.10886 14.6269C1.86595 15.8972 0.0361328 19.0378 0.0361328 21.6074L0.0361328 48.5854C0.0361328 51.1521 1.86595 54.2927 4.10886 55.5659L27.9634 69.1014C30.2034 70.3746 33.866 70.3746 36.1089 69.1014L59.9634 55.5659C62.2034 54.2927 64.0361 51.1521 64.0361 48.5854V21.6074C64.0361 19.0378 62.2034 15.8972 59.9634 14.6269L36.1089 1.08842C33.866 -0.181817 30.2034 -0.181817 27.9634 1.08842L4.10886 14.6269Z" fill="#5753FA"/>
+      <path d="M38.117 30.0008C37.9883 30.9401 37.543 32.2919 36.5948 33.4378C35.6104 34.6276 34.0889 35.5792 31.95 35.5792C29.8111 35.5792 28.2896 34.6276 27.3052 33.4378C26.357 32.2919 25.9116 30.9401 25.783 30.0008L28.4067 29.6387C28.4803 30.1762 28.7632 31.0396 29.3424 31.7396C29.8854 32.3958 30.6903 32.921 31.95 32.921C33.2097 32.921 34.0146 32.3958 34.5575 31.7396C35.1367 31.0396 35.4197 30.1762 35.4933 29.6387L38.117 30.0008Z" fill="black"/>
+      <ellipse cx="24.1907" cy="21.4019" rx="7.94483" ry="7.97468" fill="white"/>
+      <ellipse cx="39.8596" cy="21.4019" rx="7.94483" ry="7.97468" fill="white"/>
+      <ellipse cx="24.1906" cy="21.4019" rx="4.63448" ry="4.6519" fill="black"/>
+      <ellipse cx="39.8596" cy="21.4019" rx="4.63448" ry="4.6519" fill="black"/>
+      </svg>
+    </div>
+
+- name: Khanductor
+  group: Characters
+  height: 190
+  pattern: true
+  summary: "Khanductor, the neutral hourglass-shaped proctor for the assessment product."
+  use:
+    - "Only in the assessments product (BOY, MOY and EOY benchmarks), and only once \"Explain your thinking\" begins: in the chat frame, asking follow-ups without hints. Never on the question screen while the student works."
+    - "Never for teachers or admins (that's Khanmigo), standard quizzes or unit tests, daily practice or learning paths, or Gap Finder."
+    - "Size: large and consistent in the chat frame. No accessories; its neutrality depends on staying plain."
+    - "Frontend-only: the real Khanductor is `AnimatedKhanductor` in the frontend repo (`apps/assessments`), not Wonder Blocks."
+  rules:
+    - "The real character is a hand-animated Rive file that only the frontend component can render. Don't animate, redraw or approximate it with CSS, SVG motion or another Rive setup."
+    - "In a prototype, show a labelled placeholder of the same footprint where Khanductor goes, as this card does. There is no still image of it in the design system's assets."
+    - Engineers use the frontend component.
+  docs: [design-components/khanductor.mdx]
+  imports: []
+  render: |
+    <div role="img" aria-label="Khanductor placeholder" style=${{ width: 140, height: 140, boxSizing: "border-box", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 4, textAlign: "center", padding: 8, border: "2px dashed var(--wb-semanticColor-core-border-neutral-default)", borderRadius: "var(--wb-border-radius-radius_120)", color: "var(--wb-semanticColor-core-foreground-neutral-subtle)", fontSize: "var(--wb-font-body-size-small)" }}>
+      <strong style=${{ color: "var(--wb-semanticColor-core-foreground-neutral-strong)" }}>Khanductor</strong>
+      <span>Placeholder for the frontend component</span>
+    </div>

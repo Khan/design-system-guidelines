@@ -441,3 +441,10 @@ Each card's README has its import line, the rules that are easy to get wrong, an
 | TrendChart | Data visualization | `components/TrendChart/README.md` | A line chart of a value across time, like average score by assessment window, in a large chart container. |
 | SummaryCards | Data visualization | `components/SummaryCards/README.md` | A row of 2 to 4 stat cards with the page's headline numbers, at the top of a report. |
 | DataTable | Data visualization | `components/DataTable/README.md` | A table of each student, class or assignment with exact values, status badges, flags and a row menu. |
+| Shimmer | Feedback | `components/Shimmer/README.md` | Pulsing grey placeholder shapes that stand in for content while it loads. |
+| ProgressStepper | Navigation | `components/ProgressStepper/README.md` | Shows where someone is in a multi-step flow, either as segmented bars with a counter or as named steps. |
+| Toast | Feedback | `components/Toast/README.md` | A dark, dismissible message at the bottom of the screen that confirms or reports something without blocking the page. |
+| ExclusiveCategoryFilter | Inputs | `components/ExclusiveCategoryFilter/README.md` | A row of pill options that narrows a list to one category at a time; the first option is usually "All". |
+| SegmentedControl | Inputs | `components/SegmentedControl/README.md` | Two to five connected segments that switch how the same data is shown; exactly one is always selected. |
+| Khanmigo | Characters | `components/Khanmigo/README.md` | Khanmigo, Khan Academy's AI coach and mascot: the learner's guide and the teacher's assistant. |
+| Khanductor | Characters | `components/Khanductor/README.md` | Khanductor, the neutral hourglass-shaped proctor for the assessment product. |
