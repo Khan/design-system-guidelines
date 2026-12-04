@@ -247,10 +247,18 @@ export function wrapCardForPreview(card: string, tokensCss: string): string {
 
 /** An index page that frames every card of the Claude Design System, light and dark. */
 function designSystemIndex(cards: string[]): string {
+    // Each frame takes the card's own @dsCard height, as the system's page does.
+    const height = (c: string) => {
+        const first = fs.readFileSync(path.join(DS_PROJECT, "components", c, "preview.html"), "utf8").split("\n", 1)[0];
+        return Number(/\bheight=(\d+)/.exec(first)?.[1] ?? 300);
+    };
     const frames = cards
-        .map((c) => `<section><h2>${c}</h2><div class="pair"><iframe src="/card/${c}#light" title="${c} light"></iframe><iframe src="/card/${c}#dark" title="${c} dark"></iframe></div></section>`)
+        .map((c) => {
+            const style = `style="height:${height(c)}px"`;
+            return `<section><h2>${c}</h2><div class="pair"><iframe src="/card/${c}#light" title="${c} light" ${style}></iframe><iframe src="/card/${c}#dark" title="${c} dark" ${style}></iframe></div></section>`;
+        })
         .join("\n");
-    return `<!doctype html><html><head><meta charset="utf-8"><title>Design System cards</title><style>body{font:14px system-ui;margin:16px}h2{font-size:14px;margin:16px 0 4px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}iframe{width:100%;height:300px;border:1px solid #ccc}</style></head><body><h1>Claude Design System cards (light | dark)</h1>${frames}</body></html>`;
+    return `<!doctype html><html><head><meta charset="utf-8"><title>Design System cards</title><style>body{font:14px system-ui;margin:16px}h2{font-size:14px;margin:16px 0 4px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}iframe{width:100%;border:1px solid #ccc}</style></head><body><h1>Claude Design System cards (light | dark)</h1>${frames}</body></html>`;
 }
 
 function preview(arg: string | undefined): void {

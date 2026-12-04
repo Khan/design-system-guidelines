@@ -448,3 +448,4 @@ Each card's README has its import line, the rules that are easy to get wrong, an
 | SegmentedControl | Inputs | `components/SegmentedControl/README.md` | Two to five connected segments that switch how the same data is shown; exactly one is always selected. |
 | Khanmigo | Characters | `components/Khanmigo/README.md` | Khanmigo, Khan Academy's AI coach and mascot: the learner's guide and the teacher's assistant. |
 | Khanductor | Characters | `components/Khanductor/README.md` | Khanductor, the neutral hourglass-shaped proctor for the assessment product. |
+| Racer | Characters | `components/Racer/README.md` | The four racers (bun, square, circle and clover): characters that stand for teams in live activities. |

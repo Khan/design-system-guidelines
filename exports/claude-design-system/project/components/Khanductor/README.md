@@ -24,7 +24,7 @@ In a Claude artifact or prototype, start from the page skeleton in the
 ## Get these right
 
 - The real character is a hand-animated Rive file that only the frontend component can render. Don't animate, redraw or approximate it with CSS, SVG motion or another Rive setup.
-- In a prototype, show a labelled placeholder of the same footprint where Khanductor goes, as this card does. There is no still image of it in the design system's assets.
+- In a prototype, show the official still `assets/characters/khanductor.svg`, inlined as this card does. Keep it as drawn: don't recolor it or add accessories.
 - Engineers use the frontend component.
 
 ## Props

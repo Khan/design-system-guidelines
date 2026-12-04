@@ -320,7 +320,7 @@
 
 - name: DatePicker
   group: Inputs
-  height: 430
+  height: 460
   summary: A text field with a calendar for choosing a date, such as a due date.
   use:
     - A single date. Wrap it in `LabeledField` for the label.
@@ -436,7 +436,7 @@
 
 - name: Modal
   group: Overlays
-  height: 100
+  height: 460
   summary: "`ModalLauncher` with an `OnePaneDialog` opens a focused task over the page."
   use:
     - A short task or confirmation that has to finish before going back to the page.
@@ -665,7 +665,7 @@
 
 - name: ProgressBar
   group: Data visualization
-  height: 330
+  height: 360
   pattern: true
   summary: A bar that shows a current value against a goal, optionally with an expected-by-today marker, in a chart container.
   use:
@@ -723,7 +723,7 @@
 
 - name: DistributionChart
   group: Data visualization
-  height: 470
+  height: 500
   pattern: true
   summary: A bar chart of how many students, classes or schools land in each range, in a large chart container.
   use:
@@ -778,7 +778,7 @@
 
 - name: TrendChart
   group: Data visualization
-  height: 470
+  height: 500
   pattern: true
   summary: A line chart of a value across time, like average score by assessment window, in a large chart container.
   use:
@@ -836,7 +836,7 @@
 
 - name: SummaryCards
   group: Data visualization
-  height: 200
+  height: 420
   pattern: true
   summary: A row of 2 to 4 stat cards with the page's headline numbers, at the top of a report.
   use:
@@ -1023,7 +1023,7 @@
 
 - name: Toast
   group: Feedback
-  height: 330
+  height: 320
   pattern: true
   summary: A dark, dismissible message at the bottom of the screen that confirms or reports something without blocking the page.
   use:
@@ -1135,7 +1135,7 @@
   imports: []
   render: |
     <div className="row" style=${{ gap: "var(--wb-sizing-size_240)", alignItems: "flex-end" }}>
-      <svg role="img" aria-label="Khanmigo" width="65" height="71" viewBox="0 0 65 71" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <svg role="img" aria-label="Khanmigo" width="125" height="137" viewBox="0 0 65 71" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path fill-rule="evenodd" clip-rule="evenodd" d="M4.10886 14.6269C1.86595 15.8972 0.0361328 19.0378 0.0361328 21.6074L0.0361328 48.5854C0.0361328 51.1521 1.86595 54.2927 4.10886 55.5659L27.9634 69.1014C30.2034 70.3746 33.866 70.3746 36.1089 69.1014L59.9634 55.5659C62.2034 54.2927 64.0361 51.1521 64.0361 48.5854V21.6074C64.0361 19.0378 62.2034 15.8972 59.9634 14.6269L36.1089 1.08842C33.866 -0.181817 30.2034 -0.181817 27.9634 1.08842L4.10886 14.6269Z" fill="#5753FA"/>
       <path d="M38.117 30.0008C37.9883 30.9401 37.543 32.2919 36.5948 33.4378C35.6104 34.6276 34.0889 35.5792 31.95 35.5792C29.8111 35.5792 28.2896 34.6276 27.3052 33.4378C26.357 32.2919 25.9116 30.9401 25.783 30.0008L28.4067 29.6387C28.4803 30.1762 28.7632 31.0396 29.3424 31.7396C29.8854 32.3958 30.6903 32.921 31.95 32.921C33.2097 32.921 34.0146 32.3958 34.5575 31.7396C35.1367 31.0396 35.4197 30.1762 35.4933 29.6387L38.117 30.0008Z" fill="black"/>
       <ellipse cx="24.1907" cy="21.4019" rx="7.94483" ry="7.97468" fill="white"/>
@@ -1157,12 +1157,97 @@
     - "Frontend-only: the real Khanductor is `AnimatedKhanductor` in the frontend repo (`apps/assessments`), not Wonder Blocks."
   rules:
     - "The real character is a hand-animated Rive file that only the frontend component can render. Don't animate, redraw or approximate it with CSS, SVG motion or another Rive setup."
-    - "In a prototype, show a labelled placeholder of the same footprint where Khanductor goes, as this card does. There is no still image of it in the design system's assets."
+    - "In a prototype, show the official still `assets/characters/khanductor.svg`, inlined as this card does. Keep it as drawn: don't recolor it or add accessories."
     - Engineers use the frontend component.
   docs: [design-components/khanductor.mdx]
   imports: []
   render: |
-    <div role="img" aria-label="Khanductor placeholder" style=${{ width: 140, height: 140, boxSizing: "border-box", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 4, textAlign: "center", padding: 8, border: "2px dashed var(--wb-semanticColor-core-border-neutral-default)", borderRadius: "var(--wb-border-radius-radius_120)", color: "var(--wb-semanticColor-core-foreground-neutral-subtle)", fontSize: "var(--wb-font-body-size-small)" }}>
-      <strong style=${{ color: "var(--wb-semanticColor-core-foreground-neutral-strong)" }}>Khanductor</strong>
-      <span>Placeholder for the frontend component</span>
+    <div className="row">
+        <svg role="img" aria-label="Khanductor" width="140" height="137" viewBox="0 0 290 284" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M186.147 144.685C183.646 143.946 183.646 139.818 186.147 139.079C243.724 122.071 286.379 70.2817 289.781 8.04126C290.023 3.60789 286.401 7.62939e-06 281.961 7.62939e-06H8.03931C3.59932 7.62939e-06 -0.023124 3.6079 0.219202 8.04127C3.62124 70.2817 46.2755 122.071 103.853 139.079C106.354 139.818 106.354 143.946 103.853 144.685C46.2755 161.693 3.62124 213.482 0.219202 275.722C-0.023124 280.155 3.59932 283.763 8.03931 283.763H281.961C286.401 283.763 290.023 280.156 289.781 275.722C286.379 213.482 243.724 161.693 186.147 144.685Z" fillRule="evenodd" clipRule="evenodd" fill="#5753FA"/>
+        <mask id="mask0_8085_636" style=${{ maskType: "alpha" }} maskUnits="userSpaceOnUse" x="67" y="186" width="156" height="51">
+        <rect x="67" y="186" width="156" height="51" fill="#D9D9D9"/>
+        </mask>
+        <g mask="url(#mask0_8085_636)">
+        <circle cx="109" cy="222.085" r="36" fill="white"/>
+        <circle cx="180" cy="222.085" r="36" fill="white"/>
+        <circle cx="109" cy="222.085" r="21" fill="black"/>
+        <circle cx="180" cy="222.085" r="21" fill="black"/>
+        </g>
+        <path d="M145.07 262.085C140.296 262.085 136.285 260.171 133.613 258.445C132.253 257.566 131.167 256.688 130.412 256.024C130.033 255.69 129.733 255.406 129.52 255.195C129.413 255.09 129.327 255.003 129.264 254.938C129.232 254.905 129.205 254.877 129.185 254.855C129.174 254.844 129.165 254.834 129.157 254.826C129.154 254.822 129.15 254.819 129.147 254.816L129.141 254.809L135 249.362L135.129 249.49C135.249 249.608 135.442 249.793 135.701 250.022C136.223 250.482 136.994 251.105 137.955 251.726C139.926 252.999 142.416 254.085 145.07 254.085C147.725 254.085 150.215 252.999 152.186 251.726C153.147 251.105 153.917 250.482 154.439 250.022C154.699 249.793 154.892 249.608 155.012 249.49L155.141 249.362L161 254.809L160.993 254.816C160.99 254.819 160.987 254.822 160.983 254.826C160.976 254.834 160.966 254.844 160.956 254.855C160.935 254.877 160.909 254.905 160.877 254.938C160.813 255.003 160.728 255.09 160.621 255.195C160.407 255.406 160.107 255.69 159.729 256.024C158.974 256.688 157.887 257.566 156.527 258.445C153.855 260.171 149.845 262.085 145.07 262.085Z" fill="black"/>
+        </svg>
+    </div>
+
+- name: Racer
+  group: Characters
+  height: 200
+  pattern: true
+  summary: "The four racers (bun, square, circle and clover): characters that stand for teams in live activities."
+  use:
+    - "A character per team or player in a racing or live-activity view, where each team keeps one racer for the whole activity. Pick bun, square, circle or clover; there are exactly four."
+    - "Not a tutor, guide or assistant: Khanmigo is the only AI persona, and Khanductor is only for assessments."
+    - "Frontend-only: the real racers are the `bun`, `square`, `circle` and `clover` shapes of `KhanmigoAnimated` (`libs/component/khanmigo-animated`), drawn from the same Rive file as Khanmigo. Not Wonder Blocks."
+  rules:
+    - "The real racers are hand-animated Rive characters that only the frontend component can render. Don't animate, redraw or approximate them with CSS, SVG motion or another Rive setup."
+    - "In a prototype, show the official stills `assets/characters/racer-*.svg`, inlined as this card does. Each racer's color is baked into its artwork (bun green, square blue, circle light blue, clover orange): don't recolor, and don't pair a shape with a different color."
+    - "Describe a racer by its shape in text (\"Bun\", \"Clover\") and give the still an `aria-label`; never rely on the color alone to tell teams apart."
+    - Engineers use the frontend component.
+  docs: []
+  imports: []
+  render: |
+    <div className="row" style=${{ gap: "var(--wb-sizing-size_240)", alignItems: "flex-start" }}>
+      <figure style=${{ margin: 0, display: "flex", flexDirection: "column", alignItems: "center", gap: "var(--wb-sizing-size_080)" }}>
+        <svg role="img" aria-label="Bun racer" width="96" height="96" viewBox="0 0 280 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M205.333 0C246.57 0 280 33.4297 280 74.667C280 100.2 267.183 122.739 247.632 136.203C245.046 137.984 245.046 142.016 247.632 143.797C267.183 157.261 280 179.8 280 205.333C280 246.57 246.57 280 205.333 280H74.667C33.4297 280 0 246.57 0 205.333C0.000112333 179.8 12.8167 157.261 32.367 143.797C34.953 142.016 34.953 137.984 32.3669 136.203C12.8166 122.739 0.000107241 100.2 0 74.667C0 33.4297 33.4297 0 74.667 0H205.333Z" fill="#579F6C"/>
+        <path d="M139.944 138.214C135.17 138.214 131.159 136.312 128.487 134.595C127.127 133.722 126.041 132.85 125.286 132.189C124.907 131.857 124.607 131.575 124.394 131.366C124.287 131.261 124.201 131.175 124.138 131.109C124.106 131.077 124.079 131.049 124.059 131.027C124.048 131.016 124.039 131.007 124.031 130.999C124.028 130.995 124.024 130.991 124.021 130.988L124.015 130.981L129.874 125.566L130.003 125.695C130.123 125.812 130.316 125.995 130.575 126.223C131.097 126.68 131.868 127.299 132.829 127.917C134.8 129.183 137.29 130.262 139.944 130.262C142.599 130.262 145.089 129.183 147.06 127.917C148.021 127.299 148.791 126.68 149.313 126.223C149.573 125.995 149.766 125.812 149.886 125.695L150.015 125.566L155.874 130.981L155.867 130.988C155.864 130.991 155.861 130.995 155.857 130.999C155.85 131.007 155.84 131.016 155.83 131.027C155.809 131.049 155.783 131.077 155.751 131.109C155.687 131.175 155.602 131.261 155.495 131.366C155.281 131.575 154.981 131.857 154.603 132.189C153.848 132.85 152.761 133.722 151.401 134.595C148.729 136.312 144.719 138.214 139.944 138.214Z" fill="black"/>
+        <ellipse cx="105" cy="84.5357" rx="36" ry="35.7857" fill="white"/>
+        <ellipse cx="176" cy="84.5357" rx="36" ry="35.7857" fill="white"/>
+        <ellipse cx="105" cy="84.5356" rx="21" ry="20.875" fill="black"/>
+        <ellipse cx="176" cy="84.5356" rx="21" ry="20.875" fill="black"/>
+        </svg>
+        <figcaption style=${{ color: "var(--wb-semanticColor-core-foreground-neutral-subtle)", fontSize: "var(--wb-font-body-size-small)" }}>Bun</figcaption>
+      </figure>
+      <figure style=${{ margin: 0, display: "flex", flexDirection: "column", alignItems: "center", gap: "var(--wb-sizing-size_080)" }}>
+        <svg role="img" aria-label="Square racer" width="96" height="96" viewBox="0 0 280 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0 9.92029C0 4.44147 4.44146 0 9.92028 0H270.08C275.559 0 280 4.44146 280 9.92028V270.08C280 275.559 275.559 280 270.08 280H9.92029C4.44147 280 0 275.559 0 270.08V9.92029Z" fill="#6C82FF"/>
+        <path d="M139.025 138.214C134.251 138.214 130.24 136.312 127.568 134.595C126.208 133.722 125.122 132.85 124.367 132.189C123.988 131.857 123.688 131.575 123.475 131.366C123.368 131.261 123.282 131.175 123.219 131.109C123.187 131.077 123.16 131.049 123.14 131.027C123.129 131.016 123.12 131.007 123.112 130.999C123.109 130.995 123.106 130.991 123.103 130.988L123.096 130.981L128.955 125.566L129.084 125.695C129.204 125.812 129.397 125.995 129.656 126.223C130.178 126.68 130.949 127.299 131.91 127.917C133.881 129.183 136.371 130.262 139.025 130.262C141.68 130.262 144.17 129.183 146.141 127.917C147.102 127.299 147.872 126.68 148.395 126.223C148.654 125.995 148.847 125.812 148.967 125.695L149.096 125.566L154.955 130.981L154.948 130.988C154.945 130.991 154.942 130.995 154.938 130.999C154.931 131.007 154.921 131.016 154.911 131.027C154.89 131.049 154.864 131.077 154.832 131.109C154.768 131.175 154.683 131.261 154.576 131.366C154.362 131.575 154.062 131.857 153.684 132.189C152.929 132.85 151.842 133.722 150.482 134.595C147.81 136.312 143.8 138.214 139.025 138.214Z" fill="black"/>
+        <ellipse cx="103.866" cy="84.5357" rx="36" ry="35.7857" fill="white"/>
+        <ellipse cx="174.866" cy="84.5357" rx="36" ry="35.7857" fill="white"/>
+        <ellipse cx="103.866" cy="84.5356" rx="21" ry="20.875" fill="black"/>
+        <ellipse cx="174.866" cy="84.5356" rx="21" ry="20.875" fill="black"/>
+        </svg>
+        <figcaption style=${{ color: "var(--wb-semanticColor-core-foreground-neutral-subtle)", fontSize: "var(--wb-font-body-size-small)" }}>Square</figcaption>
+      </figure>
+      <figure style=${{ margin: 0, display: "flex", flexDirection: "column", alignItems: "center", gap: "var(--wb-sizing-size_080)" }}>
+        <svg role="img" aria-label="Circle racer" width="96" height="96" viewBox="0 0 280 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="140" cy="140" r="140" fill="#28A9FF"/>
+        <mask id="mask0_8675_3139" style=${{ maskType: "alpha" }} maskUnits="userSpaceOnUse" x="62" y="62" width="157" height="52">
+        <rect x="62.4663" y="62.6667" width="156" height="50.6964" fill="#D9D9D9"/>
+        </mask>
+        <g mask="url(#mask0_8675_3139)">
+        <ellipse cx="104.466" cy="98.5372" rx="36" ry="35.7857" fill="white"/>
+        <ellipse cx="175.466" cy="98.5372" rx="36" ry="35.7857" fill="white"/>
+        <ellipse cx="104.466" cy="98.5371" rx="21" ry="20.875" fill="black"/>
+        <ellipse cx="175.466" cy="98.5371" rx="21" ry="20.875" fill="black"/>
+        </g>
+        <path d="M140.537 138.214C135.762 138.214 131.752 136.312 129.08 134.595C127.72 133.722 126.633 132.85 125.878 132.189C125.5 131.857 125.2 131.575 124.986 131.366C124.879 131.261 124.794 131.175 124.73 131.109C124.698 131.077 124.672 131.049 124.651 131.027C124.641 131.016 124.631 131.007 124.624 130.999C124.62 130.995 124.617 130.991 124.614 130.988L124.607 130.981L130.466 125.566L130.595 125.695C130.715 125.812 130.908 125.995 131.167 126.223C131.69 126.68 132.46 127.299 133.421 127.917C135.392 129.183 137.882 130.262 140.537 130.262C143.191 130.262 145.681 129.183 147.652 127.917C148.613 127.299 149.384 126.68 149.906 126.223C150.165 125.995 150.358 125.812 150.478 125.695L150.607 125.566L156.466 130.981L156.459 130.988C156.456 130.991 156.453 130.995 156.45 130.999C156.442 131.007 156.433 131.016 156.422 131.027C156.402 131.049 156.375 131.077 156.343 131.109C156.28 131.175 156.194 131.261 156.087 131.366C155.874 131.575 155.574 131.857 155.195 132.189C154.44 132.85 153.354 133.722 151.994 134.595C149.322 136.312 145.311 138.214 140.537 138.214Z" fill="black"/>
+        </svg>
+        <figcaption style=${{ color: "var(--wb-semanticColor-core-foreground-neutral-subtle)", fontSize: "var(--wb-font-body-size-small)" }}>Circle</figcaption>
+      </figure>
+      <figure style=${{ margin: 0, display: "flex", flexDirection: "column", alignItems: "center", gap: "var(--wb-sizing-size_080)" }}>
+        <svg role="img" aria-label="Clover racer" width="96" height="96" viewBox="0 0 280 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M201.452 0C244.833 0 280 35.1885 280 78.5957C280 101.647 270.082 122.379 254.284 136.756C252.389 138.48 252.389 141.52 254.284 143.244C270.082 157.621 280 178.353 280 201.404C280 244.812 244.833 280 201.452 280C178.374 280 157.622 270.04 143.251 254.183C141.525 252.279 138.475 252.279 136.749 254.183C122.378 270.04 101.626 280 78.5479 280C35.1672 280 7.41828e-05 244.811 0 201.404C0 178.354 9.91742 157.621 25.7153 143.244C27.6102 141.52 27.6102 138.48 25.7152 136.756C9.91739 122.379 0 101.646 0 78.5957C7.4174e-05 35.1885 35.1671 4.12632e-06 78.5479 0C101.626 0 122.378 9.9591 136.749 25.8158C138.475 27.72 141.525 27.72 143.251 25.8158C157.622 9.9591 178.374 3.95122e-05 201.452 0Z" fill="#F8551A"/>
+        <mask id="mask0_8675_3124" style=${{ maskType: "alpha" }} maskUnits="userSpaceOnUse" x="62" y="62" width="156" height="52">
+        <rect x="62" y="62.6667" width="156" height="50.6964" fill="#D9D9D9"/>
+        </mask>
+        <g mask="url(#mask0_8675_3124)">
+        <ellipse cx="104" cy="98.5372" rx="36" ry="35.7857" fill="white"/>
+        <ellipse cx="175" cy="98.5372" rx="36" ry="35.7857" fill="white"/>
+        <ellipse cx="104" cy="98.5371" rx="21" ry="20.875" fill="black"/>
+        <ellipse cx="175" cy="98.5371" rx="21" ry="20.875" fill="black"/>
+        </g>
+        <path d="M140.07 138.214C135.296 138.214 131.285 136.312 128.613 134.595C127.253 133.722 126.167 132.85 125.412 132.189C125.033 131.857 124.733 131.575 124.52 131.366C124.413 131.261 124.327 131.175 124.264 131.109C124.232 131.077 124.205 131.049 124.185 131.027C124.174 131.016 124.165 131.007 124.157 130.999C124.154 130.995 124.15 130.991 124.147 130.988L124.141 130.981L130 125.566L130.129 125.695C130.249 125.812 130.442 125.995 130.701 126.223C131.223 126.68 131.994 127.299 132.955 127.917C134.926 129.183 137.416 130.262 140.07 130.262C142.725 130.262 145.215 129.183 147.186 127.917C148.147 127.299 148.917 126.68 149.439 126.223C149.699 125.995 149.892 125.812 150.012 125.695L150.141 125.566L156 130.981L155.993 130.988C155.99 130.991 155.987 130.995 155.983 130.999C155.976 131.007 155.966 131.016 155.956 131.027C155.935 131.049 155.909 131.077 155.877 131.109C155.813 131.175 155.728 131.261 155.621 131.366C155.407 131.575 155.107 131.857 154.729 132.189C153.974 132.85 152.887 133.722 151.527 134.595C148.855 136.312 144.845 138.214 140.07 138.214Z" fill="black"/>
+        </svg>
+        <figcaption style=${{ color: "var(--wb-semanticColor-core-foreground-neutral-subtle)", fontSize: "var(--wb-font-body-size-small)" }}>Clover</figcaption>
+      </figure>
     </div>
