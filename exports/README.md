@@ -5,7 +5,7 @@ Portable packages of these guidelines for tools outside this repo, generated fro
 - `src/`: the source for every export. Edit these files.
   - `DESIGN.md`: core rules for every output. In the Claude system it becomes the README.
   - `guides/`: one guide per output type (Claude artifact, web prototype, slides, diagrams, product UI).
-  - `assets/`: logos, shapes, and icons, copied as-is.
+  - `assets/`: logos, shapes, icons, and the slide template's background PNG, copied as-is. Each folder is an asset group in `system.yaml`; SVGs and PNGs alike become uploads in the Claude system.
   - `claude-design-system/`: what only the Claude system needs: `system.yaml` (title, asset groups), `token-usage.yaml` (a usage note for every token), `components.yaml` (one card per component), `cover.html`.
 - `design-md/`: the generated [DESIGN.md](https://github.com/google-labs-code/design.md), for any agent or tool. Served at `/design-md/DESIGN.md` from the Storybook root on every host.
 - `claude-design-system/`: the Claude "Wonder Blocks" Design System.

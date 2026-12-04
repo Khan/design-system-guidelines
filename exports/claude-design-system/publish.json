@@ -7,7 +7,8 @@
     "Brand",
     "Icons",
     "Characters",
-    "Shapes"
+    "Shapes",
+    "Slides"
   ],
   "assetGroups": {
     "Brand": {
@@ -78,6 +79,13 @@
         "shape-square.svg",
         "shape-star.svg",
         "shape-triangle.svg"
+      ]
+    },
+    "Slides": {
+      "name": "Slides",
+      "tile": "l",
+      "order": [
+        "title-slide-background.png"
       ]
     }
   },
@@ -449,6 +457,14 @@
       "path": "project/assets/Shapes/shape-triangle.svg",
       "type": "image/svg+xml",
       "size": 322
+    },
+    {
+      "group": "Slides",
+      "name": "title-slide-background.png",
+      "key": "title-slide-background.png",
+      "path": "project/assets/Slides/title-slide-background.png",
+      "type": "image/png",
+      "size": 188803
     }
   ],
   "versions": {

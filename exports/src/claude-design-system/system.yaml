@@ -5,7 +5,8 @@
 title: Wonder Blocks
 
 # Asset groups, in page order. `src` is the folder under exports/src/assets/;
-# its files (subfolders included) become uploads under assets/<name>/.
+# its files (subfolders included) become uploads under assets/<name>/. Any image
+# type uploads (SVG, PNG, JPEG); binary files are copied byte for byte.
 # `tile` sizes the page's tiles (l, m, s, xs). `readme` is the group's usage note.
 assetGroups:
   - src: brand
@@ -55,3 +56,17 @@ assetGroups:
       celebration moments, mostly in learner-facing work. Always `aria-hidden`;
       they never carry meaning. Use them as-is in both themes; don't make up
       new shapes.
+  - src: slides
+    name: Slides
+    tile: l
+    readme: |
+      Art from Khan Academy's slide template. Use it as-is; never crop, recolor
+      or redraw it.
+
+      - `title-slide-background.png`: the shape panel on the right of the title
+        slide, 1549×2048 PNG. Draw it 817×1080 at x 1103 on a 1920×1080 slide,
+        full height. Only the title slide uses it.
+
+      Where it goes and what else is on the slide: "Title, section and end
+      slides" in the slides guide. A PNG can't be inlined like an SVG: in an
+      artifact, use it as a `data:image/png;base64,…` URI.

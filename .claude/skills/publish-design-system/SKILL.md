@@ -93,7 +93,7 @@ what the last publish sent. The output has:
 
 ## 4. Upload changed assets
 
-For each path in `upload` (SVGs under `project/assets/`): `Artifact` `publish`
+For each path in `upload` (SVGs and PNGs under `project/assets/`): `Artifact` `publish`
 with `url`, `asset: true` and `file_paths` = up to 25 full paths under
 `<dir>/project/assets/` per call. Write every returned id to
 `<dir>/uploads.json` as `{"project/assets/<Group>/<file>": "<id>"}`. Assets

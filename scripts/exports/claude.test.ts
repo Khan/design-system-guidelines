@@ -8,6 +8,7 @@ import * as assert from "node:assert/strict";
 import * as fs from "node:fs";
 import * as os from "node:os";
 import * as path from "node:path";
+import {execFileSync} from "node:child_process";
 import {describe, it} from "node:test";
 import {fileURLToPath} from "node:url";
 
@@ -186,12 +187,31 @@ describe("claude export: tokens and assets", () => {
     it("lists every asset as an upload in its group, in file order", () => {
         const assets = [...files.keys()].filter((k) => k.startsWith("project/assets/") && !k.endsWith(".md"));
         assert.deepEqual(manifest.uploads.map((u) => u.path).sort(), assets.sort());
-        assert.deepEqual(manifest.groups, ["Brand", "Icons", "Characters", "Shapes"]);
+        assert.deepEqual(manifest.groups, ["Brand", "Icons", "Characters", "Shapes", "Slides"]);
         for (const g of manifest.groups) {
             assert.ok(files.has(`project/assets/${g}/README.md`), `${g} has no README`);
             assert.deepEqual(manifest.assetGroups[g].order, manifest.uploads.filter((u) => u.group === g).map((u) => u.name));
         }
         for (const u of manifest.uploads) assert.equal(u.size, (files.get(u.path) as Buffer).length);
+    });
+
+    it("carries a PNG through byte for byte, as an image/png upload", () => {
+        const rel = "slides/title-slide-background.png";
+        const source = fs.readFileSync(path.join(srcDir, "assets", rel));
+        const upload = manifest.uploads.find((u) => u.path === `project/assets/Slides/title-slide-background.png`);
+        assert.ok(upload, "the slide background isn't an upload");
+        assert.equal(upload.type, "image/png");
+        assert.ok((files.get(upload.path) as Buffer).equals(source), "the Claude copy changed the bytes");
+        assert.ok((designMd.get(`assets/${rel}`) as Buffer).equals(source), "the DESIGN.md copy changed the bytes");
+    });
+
+    it("marks every non-SVG asset binary in .gitattributes, so git keeps its bytes", () => {
+        for (const u of manifest.uploads.filter((u) => u.type !== "image/svg+xml")) {
+            for (const p of [`exports/claude-design-system/${u.path}`, `exports/src/assets/x${path.extname(u.path)}`]) {
+                const attr = execFileSync("git", ["check-attr", "text", "--", p], {cwd: ROOT, encoding: "utf8"});
+                assert.match(attr, /: text: unset$/m, `${p} would be line-ending normalized: add its extension to .gitattributes as binary`);
+            }
+        }
     });
 
     it("records the WB versions it was built from", () => {
