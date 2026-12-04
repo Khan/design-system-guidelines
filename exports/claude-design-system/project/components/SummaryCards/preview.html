@@ -90,7 +90,8 @@ try {
   const html = htm.bind(React.createElement);
 // ---------- end WB boot ----------
   // This card's app; everything above is the boot from the Claude artifact guide, verbatim.
-  const [{ Heading, BodyText, BodyMonospace }, { Badge, StatusBadge, NeutralBadge, DueBadge, GemBadge, StreakBadge }, { default: Link }] = await Promise.all([wb("typography"), wb("badge"), wb("link")]);
+  const [{ Heading, BodyText, BodyMonospace }, { Badge, StatusBadge, NeutralBadge, DueBadge, GemBadge, StreakBadge }, { PhosphorIcon }, { default: Link }] = await Promise.all([wb("typography"), wb("badge"), wb("icon"), wb("link")]);
+  const [warnIcon] = await Promise.all([icon("warning-bold")]);
   const dupes = performance.getEntriesByType("resource").map((e) => e.name).filter((n) => /\/npm\/react(-dom)?@(?!18\.2\.0\/)/.test(n));
   if (dupes.length) throw new Error("A second React copy loaded. Add a prefix mapping to react@18.2.0 in the import map for:\n" + dupes.join("\n"));
 
@@ -110,7 +111,7 @@ try {
             <${BodyText} style=${subtle}>Subjects on target</${BodyText}>
             <${Heading} size="xxlarge" tag="div">2 of 3</${Heading}>
             <div className="row" style=${{ justifyContent: "space-between", gap: "var(--wb-sizing-size_080)" }}>
-              <div className="row" style=${{ gap: "var(--wb-sizing-size_080)" }}><${StatusBadge} kind="warning" label="↓ 1" /><${BodyText} style=${subtle}>subject at risk</${BodyText}></div>
+              <div className="row" style=${{ gap: "var(--wb-sizing-size_080)" }}><${StatusBadge} kind="warning" label="1 subject at risk" icon=${html`<${PhosphorIcon} icon=${warnIcon} />`} /></div>
               <${Link} href="#subjects">View subjects on target</${Link}>
             </div>
           </div>

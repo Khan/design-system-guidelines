@@ -8,7 +8,7 @@ import statCardsClickableImg from "./assets/summary-cards/stat-cards-clickable.p
 
 <Meta title="Design Guidelines / Components / Data visualization / Summary cards" />
 
-<img src={headerImg} alt="Summary cards" />
+<img src={headerImg} alt="Summary cards: a District overview row of three stat cards. Students assessed, 11,033. Subjects on target, 2 of 3, with a warning badge reading 1 subject at risk. District growth, +7 pts, since last assessment." />
 
 # Summary cards
 
@@ -39,42 +39,42 @@ Summary cards are the headline, so readers should see them almost immediately.
 
 <ul>
     <li><Do /> Place summary cards at the top of the page, below the page title and other top-of-page elements.</li>
+    <li><Do /> Put 2 to 4 cards in a row, under a section heading that names the group, like "District overview."</li>
+    <li><Do /> Give cards in a row one height. On narrow screens, they wrap to 2 per row, then 1.</li>
     <li><Dont /> Don't place summary cards below detailed components, like chart containers or data tables.</li>
 </ul>
 
 See <a href="./?path=/docs/design-guidelines-patterns-data-reports--docs#page-order">Page order</a> in Data reports.
 
-## Variants
+> **TODO:** Find a solution for a single headline number, since a row needs at least 2 stat cards.
 
-### Stat card
-
-Shows one metric. Stat cards sit in a row of 2 to 4, under a section heading that names the group, like "District overview."
+## Anatomy
 
 | Part | Required | Example |
 | --- | --- | --- |
 | Label | Yes | Students assessed |
 | Info tooltip | Optional. Beside the label, for more context. | How the metric is calculated |
-| Value | Yes. A number, an "X of Y" count, a change, or a level word. | 11,033; 2 of 3; −7 pts; Familiar |
-| Context or change | Optional | 40% of total students assessed; ↓ 1 subject at risk |
+| Value | Yes. Always a number. See [Value](#value). | 11,033; 2 of 3; 60%; +7 pts |
+| Context or change | Optional. Plain text or a badge. See [Context and badges](#context-and-badges). | 120 of 200 students; Since last assessment; ↓ below school trend; ⚠ 1 subject at risk |
 | View link | When there's a detail view. Bottom right, on the same line as the context. | View › |
 
-- Use at least 2 and at most 4 stat cards in a row.
-- Write the label in sentence case, in 1 to 3 words. Keep units with the value: "−7 pts," not a label like "Growth (pts)."
-- Cards in a row share one height. On narrow screens, they wrap to 2 per row, then 1.
-- Stat cards have no controls and no last-updated footer.
-- Format the value with the <a href="./?path=/docs/design-guidelines-foundations-data-visualization--docs#number-formatting">Number formatting</a> rules: "11,033," "1.2K," "−7 pts."
-- Show a change as a <a href="./?path=/docs/design-guidelines-components-feedback-badges--docs#value-and-trend-badges">value and trend badge</a>. Only the value and its arrow go inside the badge ("↓ 1"). The description stays outside as text ("subject at risk").
-- Give a rank its total: "8th of 24 classes," not "8th."
-- Pair a change arrow with text. The arrow and its color never carry the meaning alone.
-- Use a <a href="./?path=/docs/design-guidelines-components-feedback-badges--docs#warning-status">Warning</a> badge when a metric has gone down or is at risk, and a <a href="./?path=/docs/design-guidelines-components-feedback-badges--docs#success-status">Success</a> badge when it has gone up.
+Stat cards have no controls and no last-updated footer.
+
+## Variants
+
+### Stat card
+
+Shows one metric: a label, a value, and optional context.
 
 <Figure
     src={statCardsImg}
-    alt="A district report page, with the page title and tabs shown as gray placeholders. Below them, a District overview section heading above three stat cards. Students assessed: 11,033, 40% of total students assessed. Subjects on target: 2 of 3, with a warning badge reading down 1 and the text subject at risk. District growth: −7 pts, with a warning down arrow badge and the text from last assessment. Each label has an info icon."
-    caption="Stat cards sit at the top of the page, under a section heading. Warning badges show a metric that's down or at risk."
+    alt="A district report page, with the page title and tabs shown as gray placeholders. Below them, a District overview section heading above three stat cards. Students assessed: 11,033, 40% of total students assessed. Subjects on target: 2 of 3, with a warning badge reading 1 subject at risk. District growth: +7 pts, with the plain text Since last assessment and no badge. Each label has an info icon."
+    caption="Stat cards sit at the top of the page, under a section heading. A warning badge flags a subject at risk. District growth needs no badge, since +7 pts already shows the direction."
 />
 
-#### Stat cards with a detail view
+### Stat card with a detail view
+
+A stat card with a View link to the metric's detail view.
 
 - Add a View link only when there's a detail view for that metric.
 - Place the View link at the bottom right, on the same line as the context or change.
@@ -83,16 +83,45 @@ Shows one metric. Stat cards sit in a row of 2 to 4, under a section heading tha
 
 <Figure
     src={statCardsClickableImg}
-    alt="A report page, with the page title and tabs shown as gray placeholders. Below them, a Classes overview section heading above three stat cards, each with a blue View link and caret at the bottom right. Classes on target: 3 of 5, with a warning badge reading down 2 and the text classes at risk. Mastery average: Familiar, with a warning badge reading down 2 and the text classes below Familiar. Growth over time: +2.1 pts, with a success up arrow badge and the text above school trend."
-    caption="Each card links to its detail view with a View link at the bottom right. A success badge shows a metric that's up."
+    alt="A report page, with the page title and tabs shown as gray placeholders. Below them, a Classes overview section heading above three stat cards, each with a blue View link and caret at the bottom right. Classes on target: 3 of 5, with a warning badge reading 2 classes at risk. Students at Familiar: 60%, with the text 120 of 200 students. Growth over time: −2.1 pts, with a warning down arrow badge and the text below school trend."
+    caption="Each card links to its detail view with a View link at the bottom right. The down arrow badge adds a comparison −2.1 pts doesn't show on its own: below the school trend."
 />
 
-> **TODO:** Find a solution for a single headline number, since a row needs at least 2 stat cards.
+## Value
+
+- The value is always a number: a count, an "X of Y" count, a percentage, or a change. The one exception is "—" when there's no data yet. See [States](#states).
+- Show a level as the share that reached it: "60%" with the label "Students at Familiar" and the total below, "120 of 200 students." Not "Familiar" with the label "Mastery average."
+- Give a rank its total. Show the rank as the value and the total right below it: "8th," then "of 24 classes." Never show "8th" alone.
+- Format the value with the <a href="./?path=/docs/design-guidelines-foundations-data-visualization--docs#number-formatting">Number formatting</a> rules: "11,033," "1.2K," "−7 pts."
+
+## Context and badges
+
+The line below the value adds context. What the value is decides whether that line needs a badge, and what the badge holds.
+
+| Value | Compared with | Badge | Example |
+| --- | --- | --- | --- |
+| The change: "+7 pts" | The last assessment | None. The sign already shows the direction. | Since last assessment |
+| The change: "+7 pts" | A school trend of +10 pts | <a href="./?path=/docs/design-guidelines-components-feedback-badges--docs#value-and-trend-badges">Warning</a>, arrow only | [↓] below school trend |
+| The change: "−2.1 pts" | A school trend of −4 pts | <a href="./?path=/docs/design-guidelines-components-feedback-badges--docs#value-and-trend-badges">Success</a>, arrow only | [↑] above school trend |
+| The current amount: "768" | Beginning of year | <a href="./?path=/docs/design-guidelines-components-feedback-badges--docs#value-and-trend-badges">Success</a>, arrow and the change | [↑ 133 pts] since beginning of year |
+| A count: "2 of 3" | Nothing. A count at risk isn't a change. | <a href="./?path=/docs/design-guidelines-components-feedback-badges--docs#warning-status">Warning</a>, default warning icon and the full phrase | [⚠ 1 subject at risk] |
+
+- Use an arrow only for a direction: up or down over time, or above or below a comparison like a trend or target. Never repeat the direction the value's sign already shows.
+- The badge follows the comparison, not the value's sign. Above a comparison gets a Success badge. Below gets a Warning badge.
+- Pick the comparison that answers the card's question. "Did we improve?" compares with the last assessment. "How do we compare?" compares with a trend or target. The same value can tell either story.
+- Pair every arrow and icon with text. The icon and its color never carry the meaning alone.
+
+## Copy
+
+- Write the label in sentence case, in 1 to 3 words: "Students assessed."
+- Keep units with the value: "−7 pts," not a label like "Growth (pts)."
+- Text that continues a phrase stays lowercase, whether it follows a badge ("below school trend") or finishes the value ("of 24 classes"). Text that stands on its own uses sentence case: "Since last assessment."
 
 ## States
 
 <ul>
-    <li><Do /> When a metric has no data yet, show "—" as the value and say why in the context line: "No data yet." See <a href="./?path=/docs/design-guidelines-foundations-data-visualization--docs#missing-and-zero-values">Missing and zero values</a>.</li>
+    <li><Do /> When a metric's data is coming but isn't in yet, like end of year growth before the end of year assessment, show "—" as the value and say why in the context line: "No data yet." The row keeps its shape, and readers know the metric will fill in. See <a href="./?path=/docs/design-guidelines-foundations-data-visualization--docs#missing-and-zero-values">Missing and zero values</a>.</li>
+    <li><Dont /> Don't show a card for a metric that doesn't apply to the reader, like a subject their school doesn't teach. Hide it. A "—" that will never fill in is noise.</li>
 </ul>
 
 For not enough data, loading, and error states, see <a href="./?path=/docs/design-guidelines-patterns-data-reports--docs#states">States</a> in Data reports.
@@ -101,4 +130,4 @@ For not enough data, loading, and error states, see <a href="./?path=/docs/desig
 
 - Give each View link an accessible name that includes the metric: "View classes on target."
 - The info tooltip and the View link are separate controls, so keyboard users reach each one in turn.
-- Read the level and the change as text, not as color or an arrow icon.
+- Read the change as text, not as color or an arrow icon.

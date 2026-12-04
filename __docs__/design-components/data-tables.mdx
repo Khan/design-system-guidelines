@@ -1,7 +1,7 @@
 import {Meta} from "@storybook/addon-docs/blocks";
 import headerImg from "./assets/data-tables/header.png";
 import basicTableImg from "./assets/data-tables/basic-table.png";
-import summaryTabsImg from "./assets/data-tables/summary-tabs.png";
+import categoryCountsImg from "./assets/data-tables/category-counts.png";
 import Figure from "../components/Figure";
 import {NeutralBadge} from "@khanacademy/wonder-blocks-badge";
 import {Do, Dont} from "../components/DoDont";
@@ -39,7 +39,7 @@ Data tables are built with Wonder Blocks, using the Thunderblocks theme. Charts 
 
 ### Basic table
 
-Rows of items with a header row of column labels. Start here, and add summary tabs only when readers need them.
+Rows of items with a header row of column labels. Start here, and add category counts only when readers need them.
 
 - Put the column readers scan by first, usually the name of the school, class, teacher, or student.
 - Write column labels in sentence case, and keep them short: "Total students," not "Total number of students."
@@ -50,24 +50,24 @@ Rows of items with a header row of column labels. Start here, and add summary ta
     caption="The name column comes first. Column labels are short and in sentence case."
 />
 
-### Table with summary tabs
+### Table with category counts
 
-Tabs above the table show a count for each group and filter the table to it. Example: "Where students placed," with tabs for This class, Beginning, Approaching, and Demonstrating.
+Options above the table show a count for each category and filter the table to it, one category at a time. Example: "Where students placed," with options for This class, Beginning, Approaching, and Demonstrating.
 
-| Tab part | Example |
+| Option part | Example |
 | --- | --- |
 | Label | Approaching |
 | Count | 8 students |
 | Context | 40% of this class |
 
-- The first tab shows the whole group.
-- Tab counts add up to the first tab's total, minus any with no result. Say how many: "2 did not complete."
-- Percentages use the first tab's total, including any with no result.
+- The first option shows the whole group.
+- Option counts add up to the first option's total, minus any with no result. Say how many: "2 did not complete."
+- Percentages use the first option's total, including any with no result.
 
 <Figure
-    src={summaryTabsImg}
-    alt="A Where students placed table. Four tabs sit above it: This class, 20 students, 2 did not complete (selected); Beginning, 5 students; Approaching, 8 students; Demonstrating, 5 students. Each tab shows its share of the class. The table lists students with status, performance level, score, rushing flags, and recommendations."
-    caption="The first tab shows the whole class. Each level tab filters the table to its students."
+    src={categoryCountsImg}
+    alt="A Where students placed table. Four options sit above it: This class, 20 students, 2 did not complete (selected); Beginning, 5 students; Approaching, 8 students; Demonstrating, 5 students. Each option shows its share of the class. The table lists students with status, performance level, score, rushing flags, and recommendations."
+    caption="The first option shows the whole class. Each level filters the table to its students."
 />
 
 ## Content
@@ -122,6 +122,15 @@ Flags are <a href="./?path=/docs/design-guidelines-components-feedback-badges--d
 - Put actions for one row in a "…" menu at the end of the row.
 - Add a checkbox column only when there are bulk actions. When rows are selected, show the selected count and the bulk actions above the table.
 
+### Clickable rows
+
+> **TODO:** Define what happens when a reader clicks a table row:
+>
+> - **Which rows are clickable.** Every row, or only rows with more detail to show?
+> - **How readers know.** What signals that a row is clickable, such as a hover state, a cursor change, or a link on the name?
+> - **What opens.** A full page, or a drawer? When to use each.
+> - **How it works with row actions.** Clicking the checkbox or "…" menu must not open the row.
+
 ### Long tables
 
 Show up to 50 rows, then paginate.
@@ -130,11 +139,12 @@ Show up to 50 rows, then paginate.
 
 ## States
 
-Empty and error states follow <a href="./?path=/docs/design-guidelines-patterns-data-reports--docs#states">Data reports</a>. A table that's filtered to nothing keeps its tabs, filters, and header row visible.
+Empty and error states follow <a href="./?path=/docs/design-guidelines-patterns-data-reports--docs#states">Data reports</a>. A table that's filtered to nothing keeps its category counts, filters, and header row visible.
 
 ## Accessibility
 
-- Mark header cells as column headers, so screen readers read the column name with each value.
-- Summary tabs are tabs: arrow keys move between them, and the selected tab is announced.
+- Mark header cells as `<th>` elements with the appropriate `scope` attribute set to `col` or `row`, so screen readers announce the column name with each cell value.
+- Category counts are tabs, since each one shows a different view of the same table. Mark them up as a `tablist` of `tab` elements, with the table in a `tabpanel` labeled by the selected tab. They behave like a radio group: one tab stop, and the arrow keys move focus and select in one step.
+- Announce the new results after each change, such as "Showing 8 students," debounced so arrowing across options only reads the last result.
 - Label each checkbox and "…" menu with its row: "Select Unit 3," "Actions for Unit 3."
 - Read flags and badges as text, not color.

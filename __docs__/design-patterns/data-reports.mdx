@@ -64,7 +64,7 @@ Growth compares the same students across two or more assessments, like middle of
 | --- | --- |
 | How the split by level changed between two periods | <a href="./?path=/docs/design-guidelines-components-data-visualization-distribution-charts--docs#comparing-periods">Distribution chart, comparing periods</a> |
 | A value across three or more periods | <a href="./?path=/docs/design-guidelines-components-data-visualization-trend-charts--docs">Trend chart</a> |
-| Which students moved, and by how much | <a href="./?path=/docs/design-guidelines-components-data-visualization-data-tables--docs#table-with-summary-tabs">Data table with summary tabs</a>: Moved up, Same level, Moved down |
+| Which students moved, and by how much | <a href="./?path=/docs/design-guidelines-components-data-visualization-data-tables--docs#table-with-category-counts">Data table with category counts</a>: Moved up, Same level, Moved down |
 
 <ul>
     <li><Do /> Say who's included: "29 students took both." Leave out students without both results, and say how many: "4 didn't take the middle of year assessment."</li>
@@ -99,9 +99,10 @@ Reports read top to bottom, from overview to detail.
 
 | Order | Content | Controls |
 | --- | --- | --- |
-| 1 | Summary stats, like a row of stat cards | None |
-| 2 | Containers | Inside each container |
-| 3 | Own section, like a full table | Filter bar above the data |
+| 1 | Page filter, when one filter applies to the whole page, like a date range. Optional. | Changes everything below it. See [Control scope](#control-scope). |
+| 2 | Summary stats, like a row of stat cards | None |
+| 3 | Containers | Inside each container |
+| 4 | Own section, like a full table | Filter bar above the data |
 
 Data with its own section always goes at the **bottom** of the page. Never place it above containers or between them.
 
@@ -109,11 +110,25 @@ Data with its own section always goes at the **bottom** of the page. Never place
 
 ### Control scope
 
-Controls only change the data they sit with, never data above them.
+Controls change the data they sit with, never data above them.
 
-- **Container controls** change only that container.
-- **Filter bar controls** change only the data below them in that section.
-- **Never place a filter bar above containers.** Containers always sit higher on the page, so a filter bar can never affect a container.
+| Control | Sits | Changes |
+| --- | --- | --- |
+| Page filter | Top of the page, below the page title | Everything on the page, including every container. Example: a date range for the whole report. |
+| Container controls | Inside the container | Only that container |
+| Section filter bar | Above an own-page section | Only the data below it in that section |
+
+- **Never place a section filter bar above containers.** Use a page filter when a filter should change the containers.
+- **Never repeat a page filter inside a container.** If the page sets the date range, its containers don't get their own date filter. Two controls for the same filter leave the reader unsure which one applies.
+
+### Page filter or container control
+
+Whether a filter belongs to the page or to each container depends on the use case. Stress test both options against the real report before choosing.
+
+| Use a page filter when | Use container controls when |
+| --- | --- |
+| Readers compare containers and need them on the same terms, like the same date range | One container needs a different value than the rest |
+| Changing the filter in one place should update the whole report | The filter only makes sense for one chart |
 
 ## Containers
 
@@ -125,7 +140,7 @@ A container holds one chart with its section heading, title, and controls. For i
 
 A container has outgrown inline controls when the data needs:
 
-- More than about three controls.
+- More than three controls. A container holds a maximum of three.
 - Any control that opens a multi-field popover.
 
 This is usually a sign the data needs its own page or a significant section of a page.
