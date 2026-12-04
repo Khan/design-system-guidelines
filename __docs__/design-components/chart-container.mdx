@@ -34,7 +34,7 @@ Charts are built with Highcharts, not Wonder Blocks.
 | --- | --- | --- |
 | Showing a complex table, like a full student list with search, sorting, or filters | A <a href="./?path=/docs/design-guidelines-components-data-visualization-data-tables--docs">data table</a> in its own page or section | A complex table needs room for its own controls. A container's controls must fit on one line beside the title. |
 | The takeaway is one number with no comparison, like "11,033 students assessed" | A <a href="./?path=/docs/design-guidelines-components-data-visualization-summary-cards--docs#stat-card">stat card</a> | A chart adds nothing when there's nothing to compare. A stat card shows the number at a glance. |
-| The data needs more than about three controls | Its own page or section. See <a href="./?path=/docs/design-guidelines-patterns-data-reports--docs">Data reports</a>. | Controls that don't fit on one line crowd the title and wrap. |
+| The data needs more than three controls | Its own page or section. See <a href="./?path=/docs/design-guidelines-patterns-data-reports--docs">Data reports</a>. | Controls that don't fit on one line crowd the title and wrap. |
 | Fitting two charts in one container | Two containers, one chart each | Each container's title states one insight. Two charts compete for one title. |
 
 ## Sizes
@@ -89,11 +89,13 @@ Controls are optional. Add one only when it helps the reader answer the chart's 
 
 | Control | Use when |
 | --- | --- |
-| Date filter | The reader may need a different time range |
+| Date filter | The reader may need a different time range, and the page doesn't already set one with a page filter |
 | View toggle | The same data works as a chart and as a table |
 | Download | The reader needs the data outside the product |
 
-When the data needs more than about three controls, it outgrows a container. See <a href="./?path=/docs/design-guidelines-patterns-data-reports--docs#own-page-or-section">Own page or section</a> in Data reports.
+A container holds a maximum of three controls. When the data needs more, it outgrows a container. See <a href="./?path=/docs/design-guidelines-patterns-data-reports--docs#own-page-or-section">Own page or section</a> in Data reports.
+
+A container never repeats a page filter. For whether a filter belongs to the page or the container, see <a href="./?path=/docs/design-guidelines-patterns-data-reports--docs#page-filter-or-container-control">Page filter or container control</a> in Data reports.
 
 > **TODO:** Confirm the supported container controls and link to their components.
 

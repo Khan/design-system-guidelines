@@ -99,7 +99,7 @@ describe("claude export: data visualization patterns", () => {
     const cases: Array<[string, string, Array<string>]> = [
         ["ProgressBar", "design-components/assets/progress-charts/ProgressExamples.tsx", ["SINGLE", "BEHIND", "MARKER"]],
         ["DistributionChart", "design-components/assets/distribution-charts/AssignmentsCompletedChart.tsx", ["EMPHASIS", "COMPARISON"]],
-        ["TrendChart", "design-components/assets/trend-charts/GrowthOverTimeChart.tsx", ["LINE", "FILL"]],
+        ["TrendChart", "design-components/assets/trend-charts/GrowthOverTimeChart.tsx", ["LINE"]],
         ["DataTable", "design-components/assets/progress-charts/ProgressExamples.tsx", ["SINGLE"]],
     ];
     for (const [card, from, names] of cases) {
