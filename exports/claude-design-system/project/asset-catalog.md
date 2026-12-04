@@ -8,8 +8,11 @@ use each kind is in the core [DESIGN.md](README.md#khan-academy-icons).
 `read` by the paths below fails. Read `project/design-system.json`, take the
 file's `blob` from `assetGroups.<Group>.files["<path below the group>"]`
 (for example `assetGroups.Icons.files["progress/icon-complete.svg"].blob`),
-and `read` that id as the `path`. In an artifact, inline the SVG markup or
-use it as a `data:` URI; `https:` images are blocked.
+and read that id as an asset, one id per call: with `read_asset`, pass it as
+`id`; a tool that only reads by path takes the id as the `path`. Reading the
+id with a file tool such as `read_file` fails, and so do the paths in this
+catalog. In an artifact, inline the SVG markup or use it as a `data:` URI;
+`https:` images are blocked.
 
 ## Activities and progress icons
 

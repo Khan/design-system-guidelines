@@ -183,7 +183,7 @@ fills, the primitive 60–90 steps, which aren't published as CSS variables:
 blue `#DFEAFF`, cyan `#CCE9FE`, green `#D5F3D5`, magenta `#FAD4EC`, orange
 `#FEDFD8`, yellow `#FEEAB8`.
 
-**Learning states** (`learning-<background|foreground>-progress-<state>-…`).
+**Learning states** (CSS variables `--wb-semanticColor-learning-<background|foreground>-progress-<state>-…`; the tables shorten them to `learning-…`).
 These colors are for learner-facing progress, such as progress nodes and
 bars. They aren't for text, or for charts in data reports. A learner's own
 progress bar (a unit or lesson) uses these fills, not the data-report
@@ -277,7 +277,7 @@ into it. The offsets (6 / 8 / 0px) aren't tokens; they come from
 | --- | --- | --- |
 | `--wb-border-radius-radius_040` | 4px | Small chips, inline tags |
 | `--wb-border-radius-radius_080` | 8px | Buttons, inputs, banners, badges, cards |
-| `--wb-border-radius-radius_120` | 12px | Large cards, tiles, modals, pressed buttons |
+| `--wb-border-radius-radius_120` | 12px | Large cards (summary cards, chart containers, report tables), tiles, modals, pressed buttons |
 | `--wb-border-radius-radius_240` | 24px | Large panels, hero cards, slide frames |
 | `--wb-border-radius-radius_full` | 50% | Avoid: a percentage turns anything wider than it is tall into an oval. Round pills, bars and circles with half their height in px |
 
@@ -318,7 +318,7 @@ never draw one.
 
 - **Activities and progress** (video, article, quiz, unit test; attempted, familiar, proficient, mastery) are circled icons: the glyph sits in a circle with a solid bottom edge, and the circle's color is the learning state. A content type the learner hasn't started is a gray circled icon from `icons/activities/`. Once they've started it, show a mastery-level circled icon from `icons/progress/` instead. Use the circled icon whole; don't take the glyph out or redraw the circle.
 - **Motivation** icons (gem, streak) are standalone multicolor glyphs, without a circle.
-- In this design system the files are uploads: get each one by its upload id, as the [asset catalog](asset-catalog.md) explains, one file per `read`. A `read` by path, or of several ids in one call, fails. Inline its SVG markup. Circled icons are 50px wide (55px tall with the edge), and gem and streak are 56px. Scale evenly.
+- In this design system the files are uploads: get each one by its upload id, one id per call, as the [asset catalog](asset-catalog.md) explains (`read_asset` with the id; a file read by path fails). Inline its SVG markup. Circled icons are 50px wide (55px tall with the edge), and gem and streak are 56px. Scale evenly.
 - **Dark theme:** the files use `thunderblocks` colors, and every circled-icon color is a learning-state token. On `syl-dark` surfaces, swap each hex for its dark value using the catalog's tables, all in one pass. Where CSS works, you can set each fill to its token's CSS variable instead, with `style="fill: var(--wb-…)"` on each shape (a CSS variable doesn't work in the `fill="…"` attribute). Motivation icons don't change.
 - Next to a text label, the icon is decorative (`aria-hidden="true"`). On its own, give it `role="img"` and the concept's name as its accessible name.
 
@@ -342,7 +342,7 @@ Use these files. Never draw, trace, or approximate a brand mark, even as a
 | Khan Academy logo mark (dark, `syl-dark`) | [assets/Brand/khan-academy-logo-mark-on-dark.svg](assets/Brand/khan-academy-logo-mark-on-dark.svg) | Same mark filled with the dark default foreground, `#EDEDEE` (`core-foreground-neutral-strong`) |
 | Khanmigo | [assets/Brand/khanmigo.svg](assets/Brand/khanmigo.svg) | Indigo hexagon with face, 65×71. The same file works in both themes |
 
-- In this design system the files are uploads: get each one by its upload id, as the [asset catalog](asset-catalog.md) explains, one file per `read`. Inline its SVG markup.
+- In this design system the files are uploads: get each one by its upload id, one id per call, as the [asset catalog](asset-catalog.md) explains (`read_asset` with the id). Inline its SVG markup.
 - Pick the logo mark by theme: the light file on `thunderblocks` surfaces, the on-dark file on `syl-dark` surfaces. If one page switches themes, swap the file, or inline the SVG and set `style="fill: var(--wb-semanticColor-core-foreground-neutral-strong)"` on its shape so it follows the theme (a CSS variable doesn't work in the `fill="…"` attribute).
 - Don't recolor, stretch, crop, rotate, outline, or add effects beyond the theme swap above. Scale only, keeping the aspect ratio.
 - Add `role="img"` and an accessible name ("Khan Academy", "Khanmigo") when the mark carries meaning. Use `aria-hidden="true"` when it sits next to the same name in text.

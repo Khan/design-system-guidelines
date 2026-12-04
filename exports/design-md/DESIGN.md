@@ -272,7 +272,7 @@ fills, the primitive 60–90 steps, which aren't published as CSS variables:
 blue `#DFEAFF`, cyan `#CCE9FE`, green `#D5F3D5`, magenta `#FAD4EC`, orange
 `#FEDFD8`, yellow `#FEEAB8`.
 
-**Learning states** (`learning-<background|foreground>-progress-<state>-…`).
+**Learning states** (CSS variables `--wb-semanticColor-learning-<background|foreground>-progress-<state>-…`; the tables shorten them to `learning-…`).
 These colors are for learner-facing progress, such as progress nodes and
 bars. They aren't for text, or for charts in data reports. A learner's own
 progress bar (a unit or lesson) uses these fills, not the data-report
@@ -366,7 +366,7 @@ into it. The offsets (6 / 8 / 0px) aren't tokens; they come from
 | --- | --- | --- |
 | `--wb-border-radius-radius_040` | 4px | Small chips, inline tags |
 | `--wb-border-radius-radius_080` | 8px | Buttons, inputs, banners, badges, cards |
-| `--wb-border-radius-radius_120` | 12px | Large cards, tiles, modals, pressed buttons |
+| `--wb-border-radius-radius_120` | 12px | Large cards (summary cards, chart containers, report tables), tiles, modals, pressed buttons |
 | `--wb-border-radius-radius_240` | 24px | Large panels, hero cards, slide frames |
 | `--wb-border-radius-radius_full` | 50% | Avoid: a percentage turns anything wider than it is tall into an oval. Round pills, bars and circles with half their height in px |
 
