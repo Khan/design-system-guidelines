@@ -8,7 +8,7 @@ In a Claude artifact or prototype, start from the page skeleton in the
 [Claude artifact guide](../../claude-artifact.md), then load the package:
 
 ```js
-const { ModalLauncher, OnePaneDialog } = await wb("modal");
+const { ModalLauncher, OnePaneDialog, FlexibleDialog, DrawerLauncher, DrawerDialog } = await wb("modal");
 const { default: Button, ActivityButton } = await wb("button");
 const { Heading, BodyText, BodyMonospace } = await wb("typography");
 ```
@@ -21,6 +21,7 @@ const { Heading, BodyText, BodyMonospace } = await wb("typography");
 
 - `modal` is an OnePaneDialog element, or `${({ closeModal }) => html`…`}` when the footer needs to close it.
 - Put `onClose` on the `ModalLauncher`, never on the `OnePaneDialog`: WB throws when the dialog has its own.
+- `FlexibleDialog` takes `title` (or `aria-label`) and a `content` element or render function, with no built-in header or footer layout, when `OnePaneDialog` is too rigid; it has the same `onClose` rule.
 - The theme must be on `<html>` (the boot does this) because the modal renders in a portal.
 
 ## Props

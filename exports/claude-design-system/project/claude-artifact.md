@@ -69,7 +69,7 @@ An artifact page is an HTML fragment: no `<!doctype>`, `<html>`, `<head>` or `<b
 <script type="module">
 // ---------- WB boot: copy verbatim ----------
 const NPM = "https://cdn.jsdelivr.net/npm/";
-const V = { tokens: "18.2.1", core: "12.5.0", button: "11.7.15", "icon-button": "12.0.4", icon: "6.0.5", typography: "5.0.8", layout: "4.0.0", card: "1.5.5", pill: "3.1.83", badge: "1.1.29", banner: "5.2.4", form: "7.7.9", switch: "3.4.17", dropdown: "11.0.4", modal: "8.10.7", popover: "7.1.6", tooltip: "4.2.18", toolbar: "5.1.67", tabs: "1.0.14", accordion: "3.2.4", breadcrumbs: "3.3.8", link: "10.5.5", "progress-spinner": "3.2.2", cell: "6.4.2", "search-field": "5.2.9", "date-picker": "1.2.7", "birthday-picker": "4.2.10", "labeled-field": "4.3.9", theming: "4.1.0" };
+const V = { tokens: "18.2.1", core: "12.5.0", button: "11.7.15", "icon-button": "12.0.4", icon: "6.0.5", typography: "5.0.8", card: "1.5.5", pill: "3.1.83", badge: "1.1.29", banner: "5.2.4", form: "7.7.9", switch: "3.4.17", dropdown: "11.0.4", modal: "8.10.7", popover: "7.1.6", tooltip: "4.2.18", toolbar: "5.1.67", tabs: "1.0.14", accordion: "3.2.4", breadcrumbs: "3.3.8", link: "10.5.5", "progress-spinner": "3.2.2", cell: "6.4.2", "search-field": "5.2.9", "date-picker": "1.2.7", "birthday-picker": "4.2.10", "labeled-field": "4.3.9", theming: "4.1.0" };
 // wb("button") loads a package; destructuring a name it doesn't export throws a readable error instead of rendering nothing
 const wb = (name) => import(`${NPM}@khanacademy/wonder-blocks-${name}@${V[name]}/+esm`).then((m) => new Proxy(m, { get(t, k) {
   if (typeof k === "string" && k !== "then" && !(k in t)) throw new Error(`wonder-blocks-${name} has no export "${k}". It exports: ${Object.keys(t).join(", ")}`);
@@ -135,15 +135,14 @@ const { default: IconButton, ActivityIconButton } = await wb("icon-button");
 const { PhosphorIcon } = await wb("icon");
 const { Heading, BodyText, BodyMonospace } = await wb("typography");   // old Title/LabelLarge/etc. no longer exist
 const { View } = await wb("core");
-const { Strut, Spring } = await wb("layout");
 const { Card } = await wb("card");
 const { default: Pill } = await wb("pill");
 const { Badge, StatusBadge, NeutralBadge, DueBadge, GemBadge, StreakBadge } = await wb("badge");
 const { default: Banner } = await wb("banner");
 const { TextField, TextArea, Checkbox, CheckboxGroup, RadioGroup, Choice } = await wb("form");
 const { default: Switch } = await wb("switch");
-const { SingleSelect, MultiSelect, OptionItem, ActionMenu, ActionItem, SeparatorItem } = await wb("dropdown");
-const { ModalLauncher, OnePaneDialog } = await wb("modal");
+const { SingleSelect, MultiSelect, Combobox, OptionItem, ActionMenu, ActionItem, SeparatorItem } = await wb("dropdown");
+const { ModalLauncher, OnePaneDialog, FlexibleDialog, DrawerLauncher, DrawerDialog } = await wb("modal");
 const { Popover, PopoverContent } = await wb("popover");             // named, NOT default
 const { default: Tooltip } = await wb("tooltip");
 const { default: Toolbar } = await wb("toolbar");
@@ -200,6 +199,8 @@ If you have a WB Storybook docs tool (`docs-show`) that covers components, it wo
 - `DatePicker` dates are Temporal objects. Load `const { Temporal } = await import(NPM + "temporal-polyfill@0.3.2/+esm")` (this exact version, the one WB uses) and pass `Temporal.PlainDate.from("2026-11-23")`. DatePicker has no `error` prop, so its border doesn't turn red: show a date error with LabeledField's `errorMessage`, and pass `resetInvalidValueOnBlur=${false}` so invalid text stays in the field.
 - An ActionMenu `opener` is a function that returns an element: ``opener=${() => html`<${IconButton} icon=${dots} aria-label="More" kind="tertiary" />`}``. Don't give it its own `onClick`; ActionMenu adds the click and aria props.
 - Popover: wrap the trigger as `${({ open }) => html`<${Button} onClick=${open}>…</${Button}>`}`. `PopoverContent` takes `title` and `content` as strings.
+- DrawerLauncher `alignment` is required (`"inlineEnd"`, `"inlineStart"` or `"blockEnd"`), and its `modal` is a `DrawerDialog` that needs one of `title`, `aria-label` or `aria-labelledby` plus `content`. Same `onClose` rule as ModalLauncher. `FlexibleDialog` is the unstructured dialog; use it when `OnePaneDialog` doesn't fit.
+- Combobox needs `selectionType` (`"single"` or `"multiple"`), `value` (a string, or an array when multiple) and `children` of `OptionItem`s.
 - ModalLauncher `modal` is an OnePaneDialog element, or `${({ closeModal }) => html`<${OnePaneDialog} …/>`}` when the footer needs to close it. For a controlled modal, pass `opened` and `onClose`. Put `onClose` on the `ModalLauncher`, never on the `OnePaneDialog` inside it: WB throws when the dialog has its own `onClose`, and the page crashes the moment the modal opens.
 - GemBadge/StreakBadge with `showIcon` and no `label` need `iconAriaLabel`.
 - `CompactCell` has only a `title`; use `DetailCell` (`subtitle1`, `subtitle2`) when you need subtitles.
@@ -207,7 +208,7 @@ If you have a WB Storybook docs tool (`docs-show`) that covers components, it wo
 
 **Text size.** Keep `html { font-size: 62.5%; }` from the skeleton: WB sizes are `rem` on a 10px root, so `1.6rem` is 16px. Don't change the root size or set your own text sizes in raw `px`/`rem`; use WB Typography (`BodyText`, `Heading`) or the `--wb-font-*-size-*` variables. Text outside a WB component inherits the body's 16px.
 
-**Layout.** `View` is a flex column. Use your own CSS classes for grids or wrapping rows (`display:flex; flex-wrap:wrap; gap: var(--wb-sizing-size_160)`). `Strut` is a fixed `size` in px and doesn't wrap. Sizing tokens are `--wb-sizing-size_0`, `_010`, `_020`, `_040`, `_060`, `_080`, `_100`, `_120`, `_140`, `_160`, `_180`, `_200`, `_220`, `_240`, `_260`, `_280`, `_320`, `_360`, `_400`, `_440`, `_480`, `_560`, `_640`, `_720`, `_800`, `_880` and `_960` (the number is px × 10). The core color tokens are `--wb-semanticColor-core-{background-base|foreground-neutral|border-neutral}-{subtle|default|strong}`. Status colors follow the same pattern with `success`, `critical`, `warning` or `instructive` in place of `neutral` (e.g. `--wb-semanticColor-core-foreground-success-default`). Fonts are `--wb-font-family-sans`, `--wb-font-weight-bold` and so on. A big figure can be a styled `<span>`.
+**Layout.** `View` is a flex column. Use your own CSS classes for grids or wrapping rows (`display:flex; flex-wrap:wrap; gap: var(--wb-sizing-size_160)`). `Strut` and `Spring` are deprecated, so don't use them in new work: space things with `gap`, padding or margin (`margin-left: auto` pushes an item to the end of a row). Sizing tokens are `--wb-sizing-size_0`, `_010`, `_020`, `_040`, `_060`, `_080`, `_100`, `_120`, `_140`, `_160`, `_180`, `_200`, `_220`, `_240`, `_260`, `_280`, `_320`, `_360`, `_400`, `_440`, `_480`, `_560`, `_640`, `_720`, `_800`, `_880` and `_960` (the number is px × 10). The core color tokens are `--wb-semanticColor-core-{background-base|foreground-neutral|border-neutral}-{subtle|default|strong}`. Status colors follow the same pattern with `success`, `critical`, `warning` or `instructive` in place of `neutral` (e.g. `--wb-semanticColor-core-foreground-success-default`). Fonts are `--wb-font-family-sans`, `--wb-font-weight-bold` and so on. A big figure can be a styled `<span>`.
 
 **Environment.**
 - There is no router, so don't import react-router. WB's Button and Link load a router-compat module internally; that's handled and works without a Router. For in-page actions use a Button. Give a Link a hash `href` such as `"#all-units"`; WB's Link doesn't let `onClick` prevent navigation.

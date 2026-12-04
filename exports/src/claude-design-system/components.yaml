@@ -255,6 +255,25 @@
       <${LabeledField} label="Class name" description="At least 3 characters" errorMessage=${name.length < 3 ? "Use at least 3 characters" : undefined} field=${html`<${TextField} value=${name} onChange=${setName} />`} />
     </div>
 
+- name: TextArea
+  group: Inputs
+  height: 190
+  summary: A multi-line text input for longer answers such as comments and feedback.
+  use:
+    - Free text longer than a line or two. Short answers are a `TextField`.
+  rules:
+    - "`onChange` receives the new string, not an event."
+    - "Wrap it in `LabeledField` for the label, description and error; it passes `id` and `error` itself."
+    - "`rows` sets the starting height; `resizeType` and `autoResize` control resizing."
+  docs: [design-components/text-field.mdx]
+  types: form dist/components/text-area.d.ts
+  imports: ['const { TextField, TextArea, Checkbox, CheckboxGroup, RadioGroup, Choice } = await wb("form");', 'const { LabeledField } = await wb("labeled-field");']
+  state: const [note, setNote] = React.useState("");
+  render: |
+    <div className="stack narrow">
+      <${LabeledField} label="Feedback for the student" description="Shown on their next assignment" field=${html`<${TextArea} value=${note} onChange=${setNote} rows=${3} placeholder="Nice work on the proof…" />`} />
+    </div>
+
 - name: Checkbox
   group: Inputs
   height: 170
@@ -297,6 +316,28 @@
       <${Choice} label="Grade 8" value="8" />
     </${RadioGroup}>
 
+- name: DatePicker
+  group: Inputs
+  height: 430
+  summary: A text field with a calendar for choosing a date, such as a due date.
+  use:
+    - A single date. Wrap it in `LabeledField` for the label.
+  rules:
+    - "Dates are Temporal objects: load `Temporal` from `temporal-polyfill@0.3.2` (as in the guide) and pass `Temporal.PlainDate.from(\"2026-12-16\")`; `updateDate` returns one, or null when the field is cleared."
+    - "There is no `error` prop, so show a date error with `LabeledField`'s `errorMessage`, and pass `resetInvalidValueOnBlur=${false}` so invalid text stays in the field."
+    - "`minDate` and `maxDate` limit the choice; `dateFormat` and `placeholder` set the text."
+  docs: [design-components/date-picker.mdx]
+  types: date-picker dist/components/date-picker.d.ts
+  imports: ['const { DatePicker } = await wb("date-picker");', 'const { LabeledField } = await wb("labeled-field");']
+  state: |
+    const [T, setT] = React.useState(null);
+    const [due, setDue] = React.useState(null);
+    React.useEffect(() => { import(NPM + "temporal-polyfill@0.3.2/+esm").then((m) => { setT(m.Temporal); setDue(m.Temporal.PlainDate.from("2026-12-16")); }); }, []);
+  render: |
+    <div className="stack narrow">
+      ${T && html`<${LabeledField} label="Due date" description="Students see this on their dashboard" field=${html`<${DatePicker} selectedDate=${due} updateDate=${setDue} minDate=${T.PlainDate.from("2026-12-01")} resetInvalidValueOnBlur=${false} />`} />`}
+    </div>
+
 - name: Switch
   group: Inputs
   height: 80
@@ -326,7 +367,7 @@
     - Options are `OptionItem`s with `label` and `value`.
   docs: [design-components/dropdown-select.mdx]
   types: dropdown dist/util/types.d.ts
-  imports: ['const { SingleSelect, MultiSelect, OptionItem, ActionMenu, ActionItem, SeparatorItem } = await wb("dropdown");']
+  imports: ['const { SingleSelect, MultiSelect, Combobox, OptionItem, ActionMenu, ActionItem, SeparatorItem } = await wb("dropdown");']
   state: const [unit, setUnit] = React.useState(null);
   render: |
     <div className="row">
@@ -335,6 +376,37 @@
         <${OptionItem} label="Unit 2: Equations" value="2" />
         <${OptionItem} label="Unit 3: Functions" value="3" />
       </${SingleSelect}>
+    </div>
+
+- name: MultiSelect
+  group: Inputs
+  height: 280
+  summary: A dropdown for choosing several options from a list; `Combobox` adds typing to filter.
+  use:
+    - "`MultiSelect` for picking several classes, students or filters from a list; `isFilterable` adds a search box."
+    - "`Combobox` when people know what they want and will type it; `selectionType` is `\"single\"` or `\"multiple\"`."
+  rules:
+    - "MultiSelect takes `selectedValues` (an array) and `onChange(values)`; options are `OptionItem`s with `label` and `value`."
+    - "Combobox takes `value` (a string, or an array when `selectionType=\"multiple\"`) and `onChange`, with `placeholder` for the hint."
+    - "Wrap either in `LabeledField` for a label and error message."
+  docs: [design-components/dropdown-select.mdx]
+  types: dropdown dist/components/multi-select.d.ts
+  imports: ['const { SingleSelect, MultiSelect, Combobox, OptionItem, ActionMenu, ActionItem, SeparatorItem } = await wb("dropdown");']
+  state: |
+    const [classes, setClasses] = React.useState(["p2"]);
+    const [student, setStudent] = React.useState("");
+  render: |
+    <div className="row top">
+      <${MultiSelect} selectedValues=${classes} onChange=${setClasses} isFilterable=${true}>
+        <${OptionItem} label="Period 1" value="p1" />
+        <${OptionItem} label="Period 2" value="p2" />
+        <${OptionItem} label="Period 3" value="p3" />
+      </${MultiSelect}>
+      <${Combobox} selectionType="single" value=${student} onChange=${setStudent} placeholder="Find a student">
+        <${OptionItem} label="Ada Lovelace" value="ada" />
+        <${OptionItem} label="Grace Hopper" value="grace" />
+        <${OptionItem} label="Katherine Johnson" value="katherine" />
+      </${Combobox}>
     </div>
 
 - name: ActionMenu
@@ -349,7 +421,7 @@
     - "`ActionItem` has no destructive style. Put Delete or Remove last, after a `SeparatorItem`, and confirm it in a Modal with a destructive Button."
   docs: []
   types: dropdown dist/util/types.d.ts
-  imports: ['const { SingleSelect, MultiSelect, OptionItem, ActionMenu, ActionItem, SeparatorItem } = await wb("dropdown");']
+  imports: ['const { SingleSelect, MultiSelect, Combobox, OptionItem, ActionMenu, ActionItem, SeparatorItem } = await wb("dropdown");']
   render: |
     <div className="row">
       <${ActionMenu} menuText="Assignment actions">
@@ -369,15 +441,38 @@
   rules:
     - "`modal` is an OnePaneDialog element, or `${({ closeModal }) => html`…`}` when the footer needs to close it."
     - "Put `onClose` on the `ModalLauncher`, never on the `OnePaneDialog`: WB throws when the dialog has its own."
+    - "`FlexibleDialog` takes `title` (or `aria-label`) and a `content` element or render function, with no built-in header or footer layout, when `OnePaneDialog` is too rigid; it has the same `onClose` rule."
     - The theme must be on `<html>` (the boot does this) because the modal renders in a portal.
   docs: [design-components/modals.mdx, design-components/modals-selection.mdx]
   types: modal dist/components/one-pane-dialog.d.ts
-  imports: ['const { ModalLauncher, OnePaneDialog } = await wb("modal");', 'const { default: Button, ActivityButton } = await wb("button");', 'const { Heading, BodyText, BodyMonospace } = await wb("typography");']
+  imports: ['const { ModalLauncher, OnePaneDialog, FlexibleDialog, DrawerLauncher, DrawerDialog } = await wb("modal");', 'const { default: Button, ActivityButton } = await wb("button");', 'const { Heading, BodyText, BodyMonospace } = await wb("typography");']
   render: |
     <div className="row">
       <${ModalLauncher} modal=${({ closeModal }) => html`<${OnePaneDialog} title="Assign unit 3?" content=${html`<${BodyText}>Students in Period 2 will see it on their dashboard.</${BodyText}>`} footer=${html`<div className="row"><${Button} kind="tertiary" onClick=${closeModal}>Cancel</${Button}><${Button} onClick=${closeModal}>Assign</${Button}></div>`} />`}>
         ${({ openModal }) => html`<${Button} onClick=${openModal}>Open the modal</${Button}>`}
       </${ModalLauncher}>
+    </div>
+
+- name: Drawer
+  group: Overlays
+  height: 100
+  summary: "`DrawerLauncher` with a `DrawerDialog` slides a side panel over the page for supporting content."
+  use:
+    - Details a person wants to glance at while keeping the page behind them: a student's profile, filters, a help panel.
+    - A task that must finish before returning to the page is a Modal. Content that needs its own page is a page.
+  rules:
+    - "`alignment` is required: `\"inlineEnd\"` (right in left-to-right), `\"inlineStart\"` or `\"blockEnd\"` (bottom sheet)."
+    - "`DrawerDialog` needs exactly one of `title`, `aria-label` or `aria-labelledby`, plus `content`."
+    - "Put `onClose` on the `DrawerLauncher`, never on the `DrawerDialog` inside it; use the `${({ closeModal }) => …}` form of `modal` when content needs to close it."
+    - The theme must be on `<html>` (the boot does this) because the drawer renders in a portal.
+  docs: [design-components/modals.mdx]
+  types: modal dist/components/drawer-launcher.d.ts
+  imports: ['const { ModalLauncher, OnePaneDialog, FlexibleDialog, DrawerLauncher, DrawerDialog } = await wb("modal");', 'const { default: Button, ActivityButton } = await wb("button");', 'const { Heading, BodyText, BodyMonospace } = await wb("typography");']
+  render: |
+    <div className="row">
+      <${DrawerLauncher} alignment="inlineEnd" modal=${html`<${DrawerDialog} title="Maya Chen" content=${html`<div className="stack"><${BodyText}>Period 2 · Algebra 1</${BodyText}><${BodyText}>18 of 24 exercises complete, last active yesterday.</${BodyText}></div>`} />`}>
+        ${({ openModal }) => html`<${Button} kind="secondary" onClick=${openModal}>View student</${Button}>`}
+      </${DrawerLauncher}>
     </div>
 
 - name: Popover
@@ -418,6 +513,26 @@
       { id: "assignments", label: "Assignments", panel: html`<${BodyText}>3 assignments due this week.</${BodyText}>` },
     ]} />
 
+- name: NavigationTabs
+  group: Navigation
+  height: 90
+  summary: Tab-styled links that move between pages of one area, such as a class's Progress and Roster.
+  use:
+    - Page-level navigation where each tab is its own page. Switching panels in place is `Tabs`.
+  rules:
+    - "Each `NavigationTabItem` wraps a `Link` with a hash `href` in an artifact, and `current` marks the open page."
+    - "`aria-label` names the navigation."
+  docs: [design-components/tabs.mdx]
+  types: tabs dist/components/navigation-tabs.d.ts
+  imports: ['const { Tabs, NavigationTabs, NavigationTabItem } = await wb("tabs");', 'const { default: Link } = await wb("link");']
+  state: const [page, setPage] = React.useState("progress");
+  render: |
+    <${NavigationTabs} aria-label="Class pages">
+      <${NavigationTabItem} current=${page === "progress"}><${Link} href="#progress" onClick=${() => setPage("progress")}>Progress</${Link}></${NavigationTabItem}>
+      <${NavigationTabItem} current=${page === "roster"}><${Link} href="#roster" onClick=${() => setPage("roster")}>Roster</${Link}></${NavigationTabItem}>
+      <${NavigationTabItem} current=${page === "settings"}><${Link} href="#settings" onClick=${() => setPage("settings")}>Settings</${Link}></${NavigationTabItem}>
+    </${NavigationTabs}>
+
 - name: Accordion
   group: Content
   height: 170
@@ -434,6 +549,22 @@
       html`<${AccordionSection} key="1" header="Unit 1: Expressions">Five lessons and a quiz.</${AccordionSection}>`,
       html`<${AccordionSection} key="2" header="Unit 2: Equations">Six lessons and a unit test.</${AccordionSection}>`,
     ]}</${Accordion}>
+
+- name: Toolbar
+  group: Navigation
+  height: 90
+  summary: A header bar with a title and subtitle and room for actions on either side.
+  use:
+    - The top of a page or panel: back button on the left, actions on the right.
+  rules:
+    - "`leftContent` and `rightContent` take elements such as `IconButton`s; `title` and `subtitle` are text."
+    - "`size` is `small` or `medium`; `color` is `light` or `dark`."
+  docs: []
+  types: toolbar dist/components/toolbar.d.ts
+  imports: ['const { default: Toolbar } = await wb("toolbar");', 'const { default: IconButton, ActivityIconButton } = await wb("icon-button");']
+  icons: {backIcon: arrow-left-bold, gearIcon: gear-bold}
+  render: |
+    <${Toolbar} title="Algebra 1" subtitle="Period 2" leftContent=${html`<${IconButton} icon=${backIcon} aria-label="Back" kind="tertiary" />`} rightContent=${html`<${IconButton} icon=${gearIcon} aria-label="Settings" kind="tertiary" />`} />
 
 - name: Breadcrumbs
   group: Navigation
@@ -470,6 +601,25 @@
     <div className="stack">
       <${DetailCell} title="Two-step equations" subtitle1="Lesson 4 · 3 videos, 2 exercises" subtitle2="Last practiced 2 days ago" leftAccessory=${html`<${PhosphorIcon} icon=${bookIcon} size="medium" />`} rightAccessory=${html`<${PhosphorIcon} icon=${caretIcon} />`} onClick=${() => {}} />
       <${CompactCell} title="Compact cell: title only" />
+    </div>
+
+- name: CompactCell
+  group: Content
+  height: 130
+  summary: A single-line list row with a title and optional accessories.
+  use:
+    - Dense lists of options, settings or links. Rows that need subtitles are `DetailCell`.
+  rules:
+    - "It has only a `title` (no subtitles); `leftAccessory`/`rightAccessory` take an element: wrap an icon string in `PhosphorIcon`."
+    - Give it `onClick` or `href` only when the whole row is one action.
+  docs: []
+  types: cell dist/util/types.d.ts
+  imports: ['const { CompactCell, DetailCell } = await wb("cell");', 'const { PhosphorIcon } = await wb("icon");']
+  icons: {gearIcon: gear, caretIcon: caret-right}
+  render: |
+    <div className="stack">
+      <${CompactCell} title="Class settings" leftAccessory=${html`<${PhosphorIcon} icon=${gearIcon} size="medium" />`} rightAccessory=${html`<${PhosphorIcon} icon=${caretIcon} />`} onClick=${() => {}} />
+      <${CompactCell} title="Roster" onClick=${() => {}} />
     </div>
 
 - name: SearchField
@@ -742,7 +892,7 @@
     - "Row actions in an ActionMenu at the end of the row, opened by a tertiary \"dots-three\" IconButton labeled with the row: \"Actions for Amelia Abalos\". Up to 50 rows, then paginate."
   docs: [design-components/data-tables.mdx, design-components/badges.mdx]
   values: {from: design-components/assets/progress-charts/ProgressExamples.tsx, names: [SINGLE]}
-  imports: ['const { Badge, StatusBadge, NeutralBadge, DueBadge, GemBadge, StreakBadge } = await wb("badge");', 'const { PhosphorIcon } = await wb("icon");', 'const { SingleSelect, MultiSelect, OptionItem, ActionMenu, ActionItem, SeparatorItem } = await wb("dropdown");', 'const { Heading, BodyText, BodyMonospace } = await wb("typography");', 'const { default: IconButton, ActivityIconButton } = await wb("icon-button");']
+  imports: ['const { Badge, StatusBadge, NeutralBadge, DueBadge, GemBadge, StreakBadge } = await wb("badge");', 'const { PhosphorIcon } = await wb("icon");', 'const { SingleSelect, MultiSelect, Combobox, OptionItem, ActionMenu, ActionItem, SeparatorItem } = await wb("dropdown");', 'const { Heading, BodyText, BodyMonospace } = await wb("typography");', 'const { default: IconButton, ActivityIconButton } = await wb("icon-button");']
   icons: {checkIcon: check-circle-bold, warnIcon: warning-bold, criticalIcon: warning-octagon-bold, dotsIcon: dots-three-bold}
   state: |
     const line = "var(--wb-border-width-thin) solid var(--wb-semanticColor-core-border-neutral-subtle)";

@@ -8,7 +8,7 @@ In a Claude artifact or prototype, start from the page skeleton in the
 [Claude artifact guide](../../claude-artifact.md), then load the package:
 
 ```js
-const { SingleSelect, MultiSelect, OptionItem, ActionMenu, ActionItem, SeparatorItem } = await wb("dropdown");
+const { SingleSelect, MultiSelect, Combobox, OptionItem, ActionMenu, ActionItem, SeparatorItem } = await wb("dropdown");
 ```
 
 ## When to use it

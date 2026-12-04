@@ -14,7 +14,7 @@ In a Claude artifact or prototype, start from the page skeleton in the
 ```js
 const { Badge, StatusBadge, NeutralBadge, DueBadge, GemBadge, StreakBadge } = await wb("badge");
 const { PhosphorIcon } = await wb("icon");
-const { SingleSelect, MultiSelect, OptionItem, ActionMenu, ActionItem, SeparatorItem } = await wb("dropdown");
+const { SingleSelect, MultiSelect, Combobox, OptionItem, ActionMenu, ActionItem, SeparatorItem } = await wb("dropdown");
 const { Heading, BodyText, BodyMonospace } = await wb("typography");
 const { default: IconButton, ActivityIconButton } = await wb("icon-button");
 ```
