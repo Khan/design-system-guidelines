@@ -1,5 +1,5 @@
 /**
- * The second export: the Claude "Wonder Blocks" Design System.
+ * The second export: the Claude "Khan Academy" Design System.
  *
  *   exports/src/** + exports/src/claude-design-system/* + the installed tokens
  *     → exports/claude-design-system/project/**   (the system's files, committed)

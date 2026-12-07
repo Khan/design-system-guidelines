@@ -1,8 +1,8 @@
-# The Claude "Wonder Blocks" Design System: settings that aren't in a template.
+# The Claude "Khan Academy" Design System: settings that aren't in a template.
 # Read by scripts/exports/claude.ts; see exports/README.md for the publish flow.
 
 # The system's name on its page and cover. Changing it renames the published system.
-title: Wonder Blocks
+title: Khan Academy
 
 # Asset groups, in page order. `src` is the folder under exports/src/assets/;
 # its files (subfolders included) become uploads under assets/<name>/. Any image

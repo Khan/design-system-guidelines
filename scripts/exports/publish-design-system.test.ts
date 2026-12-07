@@ -13,7 +13,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..")
 const sha = (s: string) => createHash("sha256").update(s).digest("hex");
 const manifest: PublishManifest = {
     generatedFrom: "test",
-    title: "Wonder Blocks",
+    title: "Khan Academy",
     editing: "code",
     libraries: [],
     groups: ["Brand"],
@@ -132,7 +132,7 @@ describe("mergeIndex", () => {
         assert.deepEqual(index.sections, {a: "b"});
         assert.deepEqual(index.groups, ["Brand", "Mine"]);
         assert.ok(index.assetGroups!.Mine);
-        assert.equal(index.title, "Wonder Blocks");
+        assert.equal(index.title, "Khan Academy");
     });
 });
 

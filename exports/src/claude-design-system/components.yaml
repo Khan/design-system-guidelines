@@ -1,4 +1,4 @@
-# Component cards for the Claude "Wonder Blocks" Design System.
+# Component cards for the Claude "Khan Academy" Design System.
 #
 # Each entry becomes components/<name>/README.md and components/<name>/preview.html
 # under exports/claude-design-system/project/. Previews load the real Wonder

@@ -4,7 +4,7 @@
  *   exports/src/**\/*.md          (templates, edited by hand)
  *     → exports/design-md/**\/*.md  (DESIGN.md: committed, served at /design-md/)
  *     → exports/claude-design-system/{project/**, publish.json}
- *                                  (the Claude "Wonder Blocks" Design System:
+ *                                  (the Claude "Khan Academy" Design System:
  *                                   committed, published by a skill; see claude.ts)
  *
  * For DESIGN.md, any other file under src/ (e.g. assets/*.svg) is copied
