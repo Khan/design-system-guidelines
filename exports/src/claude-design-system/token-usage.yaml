@@ -1,4 +1,4 @@
-# Usage notes for tokens.json in the Claude "Wonder Blocks" Design System.
+# Usage notes for tokens.json in the Claude "Khan Academy" Design System.
 #
 # Keys are token-path prefixes (the JS path, e.g. semanticColor.core.background).
 # Each token gets the note of its longest matching prefix, and the generator

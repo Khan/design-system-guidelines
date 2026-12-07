@@ -181,7 +181,7 @@ describe("claude export: tokens and assets", () => {
             assert.ok(Array.isArray(tokens[family].tokens) && tokens[family].tokens.length > 0, family);
             for (const t of tokens[family].tokens) assert.ok(t.usage, `${family} ${t.name} has no usage`);
         }
-        assert.ok(text("project/tokens.css").startsWith("/* Wonder Blocks — generated from tokens.json */"));
+        assert.ok(text("project/tokens.css").startsWith("/* Khan Academy — generated from tokens.json */"));
     });
 
     it("lists every asset as an upload in its group, in file order", () => {

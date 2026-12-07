@@ -8,7 +8,7 @@ Portable packages of these guidelines for tools outside this repo, generated fro
   - `assets/`: logos, shapes, icons, and the slide template's background PNG, copied as-is. Each folder is an asset group in `system.yaml`; SVGs and PNGs alike become uploads in the Claude system.
   - `claude-design-system/`: what only the Claude system needs: `system.yaml` (title, asset groups), `token-usage.yaml` (a usage note for every token), `components.yaml` (one card per component), `cover.html`.
 - `design-md/`: the generated [DESIGN.md](https://github.com/google-labs-code/design.md), for any agent or tool. Served at `/design-md/DESIGN.md` from the Storybook root on every host.
-- `claude-design-system/`: the Claude "Wonder Blocks" Design System.
+- `claude-design-system/`: the Claude "Khan Academy" Design System, built on Wonder Blocks.
   - `project/`: generated; the system's files in the Claude Design System type's layout.
   - `publish.json`: generated; asset uploads and index keys for the publish skill.
   - `config.json`: hand-edited; the published system's URL and the type release it was checked against.
@@ -101,7 +101,7 @@ Sharing doesn't change how it's updated: the page stays read-only, and every cha
 
 ## Using it in Claude
 
-- **Pick it:** in a new chat, open **+ → Design system** in the message box and check **Wonder Blocks**. Once it's the org default it's checked for you; the chip under the message box shows which system is on. To make it your own default, use **Set as your default** in its row menu under **Settings → Design systems**.
+- **Pick it:** in a new chat, open **+ → Design system** in the message box and check **Khan Academy**. Once it's the org default it's checked for you; the chip under the message box shows which system is on. To make it your own default, use **Set as your default** in its row menu under **Settings → Design systems**.
 - **Ask for an artifact:** describe the page and who it's for, for example "Build an artifact: a teacher's class report with three summary cards, a progress chart toward a goal, and a student table with a row menu." Claude reads the system's README, which routes artifacts to its Claude artifact guide: the real Wonder Blocks components from jsDelivr, themed by `data-wb-theme`, following the viewer's light or dark mode.
 - **Check the result:** a red "Wonder Blocks page error" box means a component got a wrong prop; paste it back to Claude. Pages should use WB components (no hand-made buttons or inputs), follow your light/dark setting with no theme toggle, and round bars and pills with half their height.
 - **Reports and charts:** WB has no chart or table components, so ask for the pattern cards by name (ProgressBar, DistributionChart, TrendChart, SummaryCards, DataTable). Their colors have no dark-theme values yet.
