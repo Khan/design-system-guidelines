@@ -24,7 +24,7 @@ const { Badge, StatusBadge, NeutralBadge, DueBadge, GemBadge, StreakBadge } = aw
 ## Props
 
 Read the props from the package's types at the pinned version, never from
-memory: <https://cdn.jsdelivr.net/npm/@khanacademy/wonder-blocks-badge@1.1.29/dist/types.d.ts>.
+memory: <https://cdn.jsdelivr.net/npm/@khanacademy/wonder-blocks-badge@2.0.0/dist/types.d.ts>.
 Section 3 of the Claude artifact guide lists where other components' props live.
 
 ## Guidelines

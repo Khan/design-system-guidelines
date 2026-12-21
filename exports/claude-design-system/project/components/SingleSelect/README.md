@@ -23,7 +23,7 @@ const { SingleSelect, MultiSelect, Combobox, OptionItem, ActionMenu, ActionItem,
 ## Props
 
 Read the props from the package's types at the pinned version, never from
-memory: <https://cdn.jsdelivr.net/npm/@khanacademy/wonder-blocks-dropdown@11.0.4/dist/util/types.d.ts>.
+memory: <https://cdn.jsdelivr.net/npm/@khanacademy/wonder-blocks-dropdown@12.0.0/dist/util/types.d.ts>.
 Section 3 of the Claude artifact guide lists where other components' props live.
 
 ## Guidelines

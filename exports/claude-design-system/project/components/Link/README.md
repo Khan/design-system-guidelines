@@ -23,5 +23,5 @@ const { default: Link } = await wb("link");
 ## Props
 
 Read the props from the package's types at the pinned version, never from
-memory: <https://cdn.jsdelivr.net/npm/@khanacademy/wonder-blocks-link@10.5.5/dist/components/link.d.ts>.
+memory: <https://cdn.jsdelivr.net/npm/@khanacademy/wonder-blocks-link@11.0.0/dist/components/link.d.ts>.
 Section 3 of the Claude artifact guide lists where other components' props live.

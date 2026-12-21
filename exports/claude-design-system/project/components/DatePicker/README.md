@@ -25,7 +25,7 @@ const { LabeledField } = await wb("labeled-field");
 ## Props
 
 Read the props from the package's types at the pinned version, never from
-memory: <https://cdn.jsdelivr.net/npm/@khanacademy/wonder-blocks-date-picker@1.2.7/dist/components/date-picker.d.ts>.
+memory: <https://cdn.jsdelivr.net/npm/@khanacademy/wonder-blocks-date-picker@2.0.0/dist/components/date-picker.d.ts>.
 Section 3 of the Claude artifact guide lists where other components' props live.
 
 ## Guidelines

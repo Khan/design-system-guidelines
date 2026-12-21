@@ -25,7 +25,7 @@ const { ExclusiveCategoryFilter } = await wb("filters");
 ## Props
 
 Read the props from the package's types at the pinned version, never from
-memory: <https://cdn.jsdelivr.net/npm/@khanacademy/wonder-blocks-filters@0.1.2/dist/components/exclusive-category-filter.d.ts>.
+memory: <https://cdn.jsdelivr.net/npm/@khanacademy/wonder-blocks-filters@1.0.0/dist/components/exclusive-category-filter.d.ts>.
 Section 3 of the Claude artifact guide lists where other components' props live.
 
 ## Guidelines

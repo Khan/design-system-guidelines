@@ -24,5 +24,5 @@ const { PhosphorIcon } = await wb("icon");
 ## Props
 
 Read the props from the package's types at the pinned version, never from
-memory: <https://cdn.jsdelivr.net/npm/@khanacademy/wonder-blocks-cell@6.4.2/dist/util/types.d.ts>.
+memory: <https://cdn.jsdelivr.net/npm/@khanacademy/wonder-blocks-cell@7.0.0/dist/util/types.d.ts>.
 Section 3 of the Claude artifact guide lists where other components' props live.

@@ -24,5 +24,5 @@ const { Heading, BodyText, BodyMonospace } = await wb("typography");
 ## Props
 
 Read the props from the package's types at the pinned version, never from
-memory: <https://cdn.jsdelivr.net/npm/@khanacademy/wonder-blocks-core@12.5.0/dist/components/text.d.ts>.
+memory: <https://cdn.jsdelivr.net/npm/@khanacademy/wonder-blocks-core@13.0.0/dist/components/text.d.ts>.
 Section 3 of the Claude artifact guide lists where other components' props live.
