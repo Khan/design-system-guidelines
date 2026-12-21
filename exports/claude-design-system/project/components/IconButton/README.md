@@ -25,7 +25,7 @@ const { default: IconButton, ActivityIconButton } = await wb("icon-button");
 ## Props
 
 Read the props from the package's types at the pinned version, never from
-memory: <https://cdn.jsdelivr.net/npm/@khanacademy/wonder-blocks-icon-button@12.0.4/dist/util/icon-button.types.d.ts>.
+memory: <https://cdn.jsdelivr.net/npm/@khanacademy/wonder-blocks-icon-button@13.0.0/dist/util/icon-button.types.d.ts>.
 Section 3 of the Claude artifact guide lists where other components' props live.
 
 ## Guidelines

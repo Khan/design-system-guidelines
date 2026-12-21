@@ -22,7 +22,7 @@ const { default: SearchField } = await wb("search-field");
 ## Props
 
 Read the props from the package's types at the pinned version, never from
-memory: <https://cdn.jsdelivr.net/npm/@khanacademy/wonder-blocks-search-field@5.2.9/dist/components/search-field.d.ts>.
+memory: <https://cdn.jsdelivr.net/npm/@khanacademy/wonder-blocks-search-field@6.0.0/dist/components/search-field.d.ts>.
 Section 3 of the Claude artifact guide lists where other components' props live.
 
 ## Guidelines

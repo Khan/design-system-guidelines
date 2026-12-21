@@ -48,8 +48,8 @@ importers:
         specifier: ^4.1.0
         version: 4.1.0(aphrodite@1.2.5)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
       '@khanacademy/wonder-blocks-tokens':
-        specifier: ^18.2.1
-        version: 18.2.1(aphrodite@1.2.5)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
+        specifier: ^18.3.0
+        version: 18.3.0(aphrodite@1.2.5)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
       '@khanacademy/wonder-blocks-typography':
         specifier: ^5.0.5
         version: 5.0.5(aphrodite@1.2.5)(react-dom@18.2.0(react@18.2.0))(react-router-dom-v5-compat@6.30.4(react-dom@18.2.0(react@18.2.0))(react-router-dom@5.3.4(react@18.2.0))(react@18.2.0))(react-router-dom@5.3.4(react@18.2.0))(react-router@5.3.4(react@18.2.0))(react@18.2.0)
@@ -826,6 +826,10 @@ packages:
 
   '@khanacademy/wonder-blocks-tokens@18.2.1':
     resolution: {integrity: sha512-nvp9+lNVxjz4D8L/bIGTo3v6QYhunTUo0ghVZqP0bGstLVdSw+7KQRWDaXpTqWa2wV2vqtOLSe+XaIpnIcsHgw==}
+    hasBin: true
+
+  '@khanacademy/wonder-blocks-tokens@18.3.0':
+    resolution: {integrity: sha512-fVBerAbMfE0H8wJkFZk5V5Wp1MYYXfMbndYYkCwftQrzgPjPlqmCaq4zggLlSrYUr+k5bhvn7EqayDs8q21mjQ==}
     hasBin: true
 
   '@khanacademy/wonder-blocks-typography@5.0.5':
@@ -3016,6 +3020,14 @@ snapshots:
       - react-dom
 
   '@khanacademy/wonder-blocks-tokens@18.2.1(aphrodite@1.2.5)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)':
+    dependencies:
+      '@khanacademy/wonder-blocks-theming': 4.1.0(aphrodite@1.2.5)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
+    transitivePeerDependencies:
+      - aphrodite
+      - react
+      - react-dom
+
+  '@khanacademy/wonder-blocks-tokens@18.3.0(aphrodite@1.2.5)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)':
     dependencies:
       '@khanacademy/wonder-blocks-theming': 4.1.0(aphrodite@1.2.5)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
     transitivePeerDependencies:

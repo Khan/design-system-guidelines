@@ -22,5 +22,5 @@ const { CircularSpinner } = await wb("progress-spinner");
 ## Props
 
 Read the props from the package's types at the pinned version, never from
-memory: <https://cdn.jsdelivr.net/npm/@khanacademy/wonder-blocks-progress-spinner@3.2.2/dist/components/circular-spinner.d.ts>.
+memory: <https://cdn.jsdelivr.net/npm/@khanacademy/wonder-blocks-progress-spinner@4.0.0/dist/components/circular-spinner.d.ts>.
 Section 3 of the Claude artifact guide lists where other components' props live.
